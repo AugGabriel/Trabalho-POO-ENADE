@@ -55,7 +55,7 @@ public class Entrada {
      * @param mensagem: Mensagem que será exibida ao usuário
      * @return O número digitado pelo usuário convertido para int
      */
-    public static int lerInteiro(String mensagem) {
+    public static int lerInteiro(String mensagem) throws NumberFormatException {
         // Imprime uma mensagem ao usuário, lê uma linha contendo um inteiro e retorna este inteiro
         String linha = Entrada.lerLinha(mensagem);
         return Integer.parseInt(linha);
@@ -66,7 +66,7 @@ public class Entrada {
      * @param mensagem: Mensagem que será exibida ao usuário
      * @return O número digitado pelo usuário convertido para double
      */
-    public static double lerDouble(String mensagem) {
+    public static double lerDouble(String mensagem) throws NumberFormatException {
         // Imprime uma mensagem ao usuário, lê uma linha contendo um double e retorna este double
         String linha = Entrada.lerLinha(mensagem);
         return Double.parseDouble(linha);
