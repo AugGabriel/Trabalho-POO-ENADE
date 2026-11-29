@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import exceptions.RegistroNaoEncontradoException;
+import exceptions.BuscaSemResultadosException;
 
 public class Sistema {
 
@@ -95,7 +97,7 @@ public class Sistema {
         }
     }
 
-    public void listarResultados(int conceito) {
+    public void listarResultados(int conceito) throws BuscaSemResultadosException {
         boolean houveCorrespondencia = false;
 
         for (Curso curso : this.cursos) {
@@ -107,14 +109,13 @@ public class Sistema {
         }
 
         if (!houveCorrespondencia) {
-            System.out.println("Nenhum curso com conceito " + conceito + " foi encontrado.");
+            throw new BuscaSemResultadosException("curso", "conceito", conceito);
         }
     }
 
     public void listarResultados(Area area) {
         if (area.obterCursos().size() == 0) {
-            System.out.println("Nenhum curso na área " + area.getCodigo() + " foi encontrado.");
-            return;
+            throw new BuscaSemResultadosException("curso", "área", area.toString());
         }
 
         for (Curso curso : area.obterCursos()) {
@@ -126,54 +127,76 @@ public class Sistema {
     // Métodos de obtenção
     // =======================
 
-    public Area obterAreaPorCurso(Curso curso) {
+    public Area obterAreaPorCurso(Curso curso) throws RegistroNaoEncontradoException {
         for (Area area : this.areas) {
             if (area.obterCursos().contains(curso)) {
                 return area;
             }
         }
 
-        return null;
+        throw new RegistroNaoEncontradoException(
+            "área", "curso", curso.toString()
+        );
     }
 
-    public Area obterAreaPorCodigo(String codigo) {
+    public Area obterAreaPorCodigo(String codigo) throws RegistroNaoEncontradoException {
         for (Area area : this.areas) {
             if (area.getCodigo().equals(codigo)) {
                 return area;
             }
         }
         
-        return null;
+        throw new RegistroNaoEncontradoException(
+            "área", "código", codigo
+        );
     }
 
-    public Area obterAreaPorNome(String nome) {
+    public Area obterAreaPorNome(String nome) throws RegistroNaoEncontradoException {
         for (Area area : this.areas) {
             if (area.getNome().equals(nome)) {
                 return area;
             }
         }
 
-        return null;
+        throw new RegistroNaoEncontradoException(
+            "área", "nome", nome
+        );
     }
 
-    public Curso obterCurso(String codigo) {
+    public Curso obterCurso(String codigo) throws RegistroNaoEncontradoException {
         for (Curso curso : this.cursos) {
             if (curso.getCodigo().equals(codigo)) {
                 return curso;
             }
         }
         
-        return null;
+        throw new RegistroNaoEncontradoException(
+            "curso", "código", codigo
+        );
     }
 
-    public Aluno obterAluno(String matricula) {
+    public Aluno obterAluno(String matricula) throws RegistroNaoEncontradoException {
         for (Aluno aluno : this.alunos) {
             if (aluno.getMatricula().equals(matricula)) {
                 return aluno;
             }
         }
         
-        return null;
+        throw new RegistroNaoEncontradoException(
+            "aluno", "matrícula", matricula
+        );
+    }
+
+    public Concluinte obterConcluinte(String matricula) throws RegistroNaoEncontradoException {
+        for (Aluno aluno : this.alunos) {
+            if (aluno instanceof Concluinte && aluno.getMatricula().equals(matricula)) {
+                return (Concluinte)aluno;
+            }
+        }
+        
+        throw new RegistroNaoEncontradoException(
+            "aluno concluinte", "matrícula", matricula
+        );
     }
 
     private ArrayList<Aluno> obterAlunosNaoResponderam() {
@@ -202,15 +225,5 @@ public class Sistema {
         }
 
         return concluintesNaoPresentes;
-    }
-
-    public Concluinte obterConcluinte(String matricula) {
-        for (Aluno aluno : this.alunos) {
-            if (aluno instanceof Concluinte && aluno.getMatricula().equals(matricula)) {
-                return (Concluinte)aluno;
-            }
-        }
-        
-        return null;
     }
 }
