@@ -1,3 +1,3 @@
-* [ ] Reorganizar projeto em packages;
-    * dao, model e <interação com o usuário>;
+* [x] Reorganizar projeto em packages;
+    * dao, model e <cli>;
 * [ ] Implementar DAO;
