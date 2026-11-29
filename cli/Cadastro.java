@@ -1,33 +1,36 @@
+import exceptions.DadosDuplicadosException;
+import exceptions.PreRequisitoNaoAtendidoException;
+import exceptions.RegistroPreRequisitoNaoCadastrado;
+
 /**
  * Executa os itens do menu de cadastro.
  */
 class Cadastro {
 
-    public static void cadastrarArea(Sistema sistema) {
+    public static void cadastrarArea(Sistema sistema) throws DadosDuplicadosException {
         String nome = Entrada.lerLinha("Digite o nome da área: ");
         String codigo = Entrada.lerLinha("Digite o código da área: ");
 
         if (sistema.obterAreaPorCodigo(codigo) != null) {
-            System.out.println("Uma área com esse código já foi cadastrada.");
-            return;
+            throw new DadosDuplicadosException("área", "código");
         }
 
         sistema.cadastrarArea(new Area(nome, codigo));
         System.out.println("Área cadastrada com sucesso!");
     }
 
-    public static void cadastrarCurso(Sistema sistema) {
+    public static void cadastrarCurso(Sistema sistema) 
+        throws RegistroPreRequisitoNaoCadastrado, DadosDuplicadosException
+    {
         if (sistema.getSizeAreas() == 0) {
-            System.out.println("Cadastre uma área primeiro.");
-            return;
+            throw new RegistroPreRequisitoNaoCadastrado("área");
         }
 
         String nome = Entrada.lerLinha("Digite o nome do curso: ");
         String codigo = Entrada.lerLinha("Digite o código do curso: ");
 
         if (sistema.obterCurso(codigo) != null) {
-            System.out.println("Um curso com esse código já foi cadastrado.");
-            return;
+            throw new DadosDuplicadosException("curso", "código");
         }
 
         System.out.println("Áreas cadastradas:");
@@ -44,18 +47,19 @@ class Cadastro {
         System.out.println("Curso cadastrado com sucesso!");
     }
 
-    private static void cadastrarAluno(Sistema sistema, boolean ingressante) {
+    private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) 
+        throws RegistroPreRequisitoNaoCadastrado, DadosDuplicadosException
+    {
         // Validação de pré-requisitos
         if (sistema.getSizeCursos() == 0) {
-            System.out.println("Cadastre um curso primeiro.");
-            return;
+            throw new RegistroPreRequisitoNaoCadastrado("curso");
         }
 
         // Declaração de variáveis
         int semestreIngresso = -1;
         Aluno aluno;
 
-        String tipo = ingressante ? "ingressante" : "concluinte";
+        String tipo = ehIngressante ? "ehIngressante" : "concluinte";
 
         // Entrada de dados
         String nome = Entrada.lerLinha("Digite o nome do " + tipo + ": ");
@@ -63,12 +67,11 @@ class Cadastro {
 
         // Validação da entrada
         if (sistema.obterAluno(matricula) != null) {
-            System.out.println("Um aluno com essa matrícula já foi cadastrado.");
-            return;
+            throw new DadosDuplicadosException("aluno", "matrícula");
         }
 
         // Especificidades de ingressantes
-        if (ingressante) {
+        if (ehIngressante) {
             semestreIngresso = Entrada.lerInteiro("Digite o semestre de ingresso: ");
         }
 
@@ -84,7 +87,7 @@ class Cadastro {
         }
 
         // Cadastro dos alunos
-        if (ingressante) {
+        if (ehIngressante) {
             aluno = new Ingressante(nome, matricula, semestreIngresso);
         }
         else {
@@ -103,12 +106,13 @@ class Cadastro {
         Cadastro.cadastrarAluno(sistema, false);
     }
 
-    public static void cadastrarResposta(Sistema sistema) {
+    public static void cadastrarResposta(Sistema sistema) 
+        throws PreRequisitoNaoAtendidoException, RegistroEstadoInvalidoException
+    {
         if (sistema.getSizeAlunosNaoResponderam() == 0) {
-            System.out.println(
+            throw new PreRequisitoNaoAtendidoException(
                 "Não há nenhum aluno cadastrado que não respondeu o questionário."
             );
-            return;
         }
 
         System.out.println("Alunos cadastrados:");
@@ -124,8 +128,9 @@ class Cadastro {
             return;
         }
         if (aluno.getQuestionarioRespondido()) {
-            System.out.println("O aluno informado já respondeu o questionário.");
-            return;
+            throw new RegistroEstadoInvalidoException(
+                "O aluno informado já respondeu o questionário."
+            );
         }
 
         aluno.cadastrarResposta();
@@ -134,10 +139,9 @@ class Cadastro {
 
     public static void cadastrarResultadoProva(Sistema sistema) {
         if (sistema.getSizeConcluintesNaoPresentes() == 0) {
-            System.out.println(
+            throw new PreRequisitoNaoAtendidoException(
                 "Não há nenhum aluno concluinte cadastrado que não esteve presente."
             );
-            return;
         }
 
         System.out.println("Concluintes cadastrados:");
@@ -151,8 +155,9 @@ class Cadastro {
             return;
         }
         if (concluinte.getPresente()) {
-            System.out.println("O concluinte informado já realizou a prova.");
-            return;
+            throw new RegistroEstadoInvalidoException(
+                "O concluinte informado já realizou a prova."
+            );
         }
 
         double notaFormacaoGeral = Entrada.lerDouble(
