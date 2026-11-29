@@ -1,20 +1,21 @@
+import exceptions.RegistroPreRequisitoNaoCadastrado;
+import exceptions.EntradaInvalidaException;
+
 /**
  * Executa os itens do menu de listagem.
  */
 class Listagem {
 
-    public static void listarResultadosConceito(Sistema sistema) {
+    public static void listarResultadosConceito(Sistema sistema) throws EntradaInvalidaException {
         if (sistema.getSizeCursos() == 0) {
-            System.out.println("Ainda não há nenhum curso cadastrado.");
-            return;
+            throw new RegistroPreRequisitoNaoCadastrado("curso");
         }
 
         int conceito;
         conceito = Entrada.lerInteiro("Digite o conceito desejado (1 a 5): ");
 
         if (conceito < 1 || conceito > 5) {
-            System.out.println("Valor inválido.");
-            return;
+            throw new EntradaInvalidaException("O conceito deve ser um número inteiro de 1 a 5");
         }
 
         System.out.println("Cursos com conceito " + conceito + ":");
@@ -23,8 +24,7 @@ class Listagem {
 
     public static void listarResultadosArea(Sistema sistema) {
         if (sistema.getSizeCursos() == 0) {
-            System.out.println("Ainda não há nenhum curso cadastrado.");
-            return;
+            throw new RegistroPreRequisitoNaoCadastrado("curso");
         }
 
         System.out.println("Áreas cadastradas:");
@@ -44,8 +44,7 @@ class Listagem {
 
     public static void listarAlunosIrregulares(Sistema sistema) {
         if (sistema.getSizeAlunos() == 0) {
-            System.out.println("Ainda não há nenhum aluno cadastrado.");
-            return;
+            throw new RegistroPreRequisitoNaoCadastrado("aluno");
         }
 
         System.out.println("Alunos irregulares com o ENADE:");

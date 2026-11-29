@@ -3,8 +3,8 @@
 * [x] Documentar que métodos wrapper de Entrada lançam exceções;
 * [x] Implementar lançamento de exceção nos métodos de obtenção da classe `Sistema`;
 * [x] Implementar lançamento de exceção nos métodos da classe `Cadastro`;
-* [ ] Implementar lançamento de exceção nos métodos da classe `Listagem`;
-* [ ] Implementar tratamento de exceção nos métodos de obtenção da classe `Sistema`;
-* [ ] Implementar tratamento de exceção nos métodos da classe `Cadastro`;
-* [ ] Implementar tratamento de exceção nos métodos da classe `Listagem`;
+* [x] Implementar lançamento de exceção nos métodos da classe `Listagem`;
+* [ ] Implementar tratamento das exceções lançadas pelos métodos de obtenção da classe `Sistema`;
+* [ ] Implementar tratamento das exceções lançadas pela classe `Cadastro`;
+* [ ] Implementar tratamento das exceções lançadas pela classe `Listagem`;
 * [ ] Implementar DAO;
