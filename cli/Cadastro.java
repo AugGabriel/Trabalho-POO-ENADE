@@ -96,11 +96,11 @@ class Cadastro {
     }
     
     public static void cadastrarIngressante(Sistema sistema) {
-        Entrada.cadastrarAluno(sistema, true);
+        Cadastro.cadastrarAluno(sistema, true);
     }
 
     public static void cadastrarConcluinte(Sistema sistema) {
-        Entrada.cadastrarAluno(sistema, false);
+        Cadastro.cadastrarAluno(sistema, false);
     }
 
     public static void cadastrarResposta(Sistema sistema) {

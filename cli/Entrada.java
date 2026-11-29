@@ -2,8 +2,6 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.Locale;
 import java.util.Scanner;
-import cli.Cadastro;
-import cli.Listagem;
 
 /**
  * Classe com as rotinas de entrada e saída do projeto.
