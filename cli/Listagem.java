@@ -31,7 +31,7 @@ class Listagem {
         sistema.listarAreas();
 
         String nome = Entrada.lerLinha("Digite o nome da área: ");
-        Area area = sistema.getAreaPorNome(nome);
+        Area area = sistema.obterAreaPorNome(nome);
 
         if (area == null) {
             System.out.println("Área não encontrada.");

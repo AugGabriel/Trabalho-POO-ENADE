@@ -7,7 +7,7 @@ class Cadastro {
         String nome = Entrada.lerLinha("Digite o nome da área: ");
         String codigo = Entrada.lerLinha("Digite o código da área: ");
 
-        if (sistema.getAreaPorCodigo(codigo) != null) {
+        if (sistema.obterAreaPorCodigo(codigo) != null) {
             System.out.println("Uma área com esse código já foi cadastrada.");
             return;
         }
@@ -25,7 +25,7 @@ class Cadastro {
         String nome = Entrada.lerLinha("Digite o nome do curso: ");
         String codigo = Entrada.lerLinha("Digite o código do curso: ");
 
-        if (sistema.getCurso(codigo) != null) {
+        if (sistema.obterCurso(codigo) != null) {
             System.out.println("Um curso com esse código já foi cadastrado.");
             return;
         }
@@ -33,7 +33,7 @@ class Cadastro {
         System.out.println("Áreas cadastradas:");
         sistema.listarAreas();
         String codigoArea = Entrada.lerLinha("Digite o código da área do curso: ");
-        Area area = sistema.getAreaPorCodigo(codigoArea);
+        Area area = sistema.obterAreaPorCodigo(codigoArea);
 
         if (area == null) {
             System.out.println("Não foi possível encontrar a área.");
@@ -62,7 +62,7 @@ class Cadastro {
         String matricula = Entrada.lerLinha("Digite a matrícula do " + tipo + ": ");
 
         // Validação da entrada
-        if (sistema.getAluno(matricula) != null) {
+        if (sistema.obterAluno(matricula) != null) {
             System.out.println("Um aluno com essa matrícula já foi cadastrado.");
             return;
         }
@@ -76,7 +76,7 @@ class Cadastro {
         System.out.println("Cursos cadastrados:");
         sistema.listarCursos();
         String codigoCurso = Entrada.lerLinha("Digite o código do curso do aluno: ");
-        Curso curso = sistema.getCurso(codigoCurso);
+        Curso curso = sistema.obterCurso(codigoCurso);
         
         if (curso == null) {
             System.out.println("Não foi possível encontrar o curso.");
@@ -117,7 +117,7 @@ class Cadastro {
         String matricula = Entrada.lerLinha(
             "Digite a matrícula do aluno que respondeu ao questionário: "
         );
-        Aluno aluno = sistema.getAluno(matricula);
+        Aluno aluno = sistema.obterAluno(matricula);
 
         if (aluno == null) {
             System.out.println("Não foi possível encontrar o aluno.");
@@ -144,7 +144,7 @@ class Cadastro {
         sistema.listarConcluintesNaoPresentes();
 
         String matricula = Entrada.lerLinha("Digite a matrícula do aluno que realizou a prova: ");
-        Concluinte concluinte = sistema.getConcluinte(matricula);
+        Concluinte concluinte = sistema.obterConcluinte(matricula);
 
         if (concluinte == null) {
             System.out.println("Não foi possível encontrar o concluinte.");

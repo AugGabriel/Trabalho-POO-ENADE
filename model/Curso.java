@@ -15,7 +15,7 @@ public class Curso {
 
     public String getNome() { return this.nome; }
 
-    public ArrayList<Aluno> getAlunos() { 
+    public ArrayList<Aluno> obterAlunos() { 
         ArrayList<Aluno> copia = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {

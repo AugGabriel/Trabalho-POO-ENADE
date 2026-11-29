@@ -15,7 +15,7 @@ public class Area {
     
     public String getNome() { return this.nome; }
 
-    public ArrayList<Curso> getCursos() { 
+    public ArrayList<Curso> obterCursos() { 
         ArrayList<Curso> copia = new ArrayList<>();
 
         for (Curso curso : this.cursos) {

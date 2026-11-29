@@ -19,11 +19,11 @@ public class Sistema {
     public int getSizeAreas() { return this.areas.size(); }
     
     public int getSizeConcluintesNaoPresentes() {
-        return this.getConcluintesNaoPresentes().size();
+        return this.obterConcluintesNaoPresentes().size();
     }
 
     public int getSizeAlunosNaoResponderam() {
-        return this.getAlunosNaoResponderam().size();
+        return this.obterAlunosNaoResponderam().size();
     }
 
     public int getSizeAlunos() { return this.alunos.size(); }
@@ -64,7 +64,7 @@ public class Sistema {
 
     public void listarAlunosIrregulares() {
         for (Curso curso : this.cursos) {
-            for (Aluno aluno : curso.getAlunos()) {
+            for (Aluno aluno : curso.obterAlunos()) {
                 if (!aluno.regular()) {
                     System.out.println(aluno.toString() + " - Curso: " + curso.toStringListagem());
                 }
@@ -84,13 +84,13 @@ public class Sistema {
     }
 
     public void listarAlunosNaoResponderam() {
-        for (Aluno aluno : this.getAlunosNaoResponderam()) {
+        for (Aluno aluno : this.obterAlunosNaoResponderam()) {
             System.out.println(aluno.toString());
         }
     }
 
     public void listarConcluintesNaoPresentes() {
-        for (Concluinte aluno : this.getConcluintesNaoPresentes()) {
+        for (Concluinte aluno : this.obterConcluintesNaoPresentes()) {
             System.out.println(aluno.toString());
         }
     }
@@ -101,7 +101,7 @@ public class Sistema {
         for (Curso curso : this.cursos) {
             if (curso.calcularConceito() == conceito) {
                 houveCorrespondencia = true;
-                Area area = this.getAreaPorCurso(curso);
+                Area area = this.obterAreaPorCurso(curso);
                 System.out.println(curso.toStringListagem() + " - Área: " + area.toStringListagem());
             }
         }
@@ -112,12 +112,12 @@ public class Sistema {
     }
 
     public void listarResultados(Area area) {
-        if (area.getCursos().size() == 0) {
+        if (area.obterCursos().size() == 0) {
             System.out.println("Nenhum curso na área " + area.getCodigo() + " foi encontrado.");
             return;
         }
 
-        for (Curso curso : area.getCursos()) {
+        for (Curso curso : area.obterCursos()) {
             System.out.println(curso.toStringListagem() + ": " + curso.calcularConceito());
         }
     }
@@ -126,9 +126,9 @@ public class Sistema {
     // Métodos de obtenção
     // =======================
 
-    public Area getAreaPorCurso(Curso curso) {
+    public Area obterAreaPorCurso(Curso curso) {
         for (Area area : this.areas) {
-            if (area.getCursos().contains(curso)) {
+            if (area.obterCursos().contains(curso)) {
                 return area;
             }
         }
@@ -136,7 +136,7 @@ public class Sistema {
         return null;
     }
 
-    public Area getAreaPorCodigo(String codigo) {
+    public Area obterAreaPorCodigo(String codigo) {
         for (Area area : this.areas) {
             if (area.getCodigo().equals(codigo)) {
                 return area;
@@ -146,7 +146,7 @@ public class Sistema {
         return null;
     }
 
-    public Area getAreaPorNome(String nome) {
+    public Area obterAreaPorNome(String nome) {
         for (Area area : this.areas) {
             if (area.getNome().equals(nome)) {
                 return area;
@@ -156,7 +156,7 @@ public class Sistema {
         return null;
     }
 
-    public Curso getCurso(String codigo) {
+    public Curso obterCurso(String codigo) {
         for (Curso curso : this.cursos) {
             if (curso.getCodigo().equals(codigo)) {
                 return curso;
@@ -166,7 +166,7 @@ public class Sistema {
         return null;
     }
 
-    public Aluno getAluno(String matricula) {
+    public Aluno obterAluno(String matricula) {
         for (Aluno aluno : this.alunos) {
             if (aluno.getMatricula().equals(matricula)) {
                 return aluno;
@@ -176,7 +176,7 @@ public class Sistema {
         return null;
     }
 
-    private ArrayList<Aluno> getAlunosNaoResponderam() {
+    private ArrayList<Aluno> obterAlunosNaoResponderam() {
         ArrayList<Aluno> alunosNaoResponderam = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {
@@ -188,7 +188,7 @@ public class Sistema {
         return alunosNaoResponderam;
     }
 
-    private ArrayList<Concluinte> getConcluintesNaoPresentes() {
+    private ArrayList<Concluinte> obterConcluintesNaoPresentes() {
         ArrayList<Concluinte> concluintesNaoPresentes = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {
@@ -204,7 +204,7 @@ public class Sistema {
         return concluintesNaoPresentes;
     }
 
-    public Concluinte getConcluinte(String matricula) {
+    public Concluinte obterConcluinte(String matricula) {
         for (Aluno aluno : this.alunos) {
             if (aluno instanceof Concluinte && aluno.getMatricula().equals(matricula)) {
                 return (Concluinte)aluno;
