@@ -97,7 +97,9 @@ public class Sistema {
         }
     }
 
-    public void listarResultados(int conceito) throws BuscaSemResultadosException {
+    public void listarResultados(int conceito) 
+        throws BuscaSemResultadosException, RegistroNaoEncontradoException
+    {
         boolean houveCorrespondencia = false;
 
         for (Curso curso : this.cursos) {
@@ -109,11 +111,13 @@ public class Sistema {
         }
 
         if (!houveCorrespondencia) {
-            throw new BuscaSemResultadosException("curso", "conceito", conceito);
+            throw new BuscaSemResultadosException(
+                "curso", "conceito", String.valueOf(conceito)
+            );
         }
     }
 
-    public void listarResultados(Area area) {
+    public void listarResultados(Area area) throws BuscaSemResultadosException {
         if (area.obterCursos().size() == 0) {
             throw new BuscaSemResultadosException("curso", "área", area.toString());
         }

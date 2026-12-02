@@ -1,6 +1,6 @@
 package exceptions;
 
-public EntradaInvalidaException extends Exception {
+public class EntradaInvalidaException extends Exception {
 
     public EntradaInvalidaException() {
         super("Entrada inválida.");

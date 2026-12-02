@@ -1,5 +1,7 @@
 import exceptions.DadosDuplicadosException;
 import exceptions.PreRequisitoNaoAtendidoException;
+import exceptions.RegistroEstadoInvalidoException;
+import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 
 /**
@@ -7,7 +9,9 @@ import exceptions.RegistroPreRequisitoNaoCadastrado;
  */
 class Cadastro {
 
-    public static void cadastrarArea(Sistema sistema) throws DadosDuplicadosException {
+    public static void cadastrarArea(Sistema sistema) 
+        throws DadosDuplicadosException, RegistroNaoEncontradoException
+    {
         String nome = Entrada.lerLinha("Digite o nome da área: ");
         String codigo = Entrada.lerLinha("Digite o código da área: ");
 
@@ -19,8 +23,10 @@ class Cadastro {
         System.out.println("Área cadastrada com sucesso!");
     }
 
-    public static void cadastrarCurso(Sistema sistema) 
-        throws RegistroPreRequisitoNaoCadastrado, DadosDuplicadosException
+    public static void cadastrarCurso(Sistema sistema) throws 
+        RegistroPreRequisitoNaoCadastrado,
+        DadosDuplicadosException,
+        RegistroNaoEncontradoException
     {
         if (sistema.getSizeAreas() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("área");
@@ -47,8 +53,10 @@ class Cadastro {
         System.out.println("Curso cadastrado com sucesso!");
     }
 
-    private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) 
-        throws RegistroPreRequisitoNaoCadastrado, DadosDuplicadosException
+    private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) throws 
+        RegistroPreRequisitoNaoCadastrado,
+        DadosDuplicadosException,
+        RegistroNaoEncontradoException
     {
         // Validação de pré-requisitos
         if (sistema.getSizeCursos() == 0) {
@@ -98,16 +106,26 @@ class Cadastro {
         System.out.println("Aluno " + tipo + " cadastrado com sucesso!");
     }
     
-    public static void cadastrarIngressante(Sistema sistema) {
+    public static void cadastrarIngressante(Sistema sistema) throws
+        RegistroPreRequisitoNaoCadastrado,
+        DadosDuplicadosException,
+        RegistroNaoEncontradoException
+    {
         Cadastro.cadastrarAluno(sistema, true);
     }
 
-    public static void cadastrarConcluinte(Sistema sistema) {
+    public static void cadastrarConcluinte(Sistema sistema) throws
+        RegistroPreRequisitoNaoCadastrado,
+        DadosDuplicadosException,
+        RegistroNaoEncontradoException
+    {
         Cadastro.cadastrarAluno(sistema, false);
     }
 
-    public static void cadastrarResposta(Sistema sistema) 
-        throws PreRequisitoNaoAtendidoException, RegistroEstadoInvalidoException
+    public static void cadastrarResposta(Sistema sistema) throws 
+        PreRequisitoNaoAtendidoException,
+        RegistroEstadoInvalidoException,
+        RegistroNaoEncontradoException
     {
         if (sistema.getSizeAlunosNaoResponderam() == 0) {
             throw new PreRequisitoNaoAtendidoException(
@@ -137,7 +155,11 @@ class Cadastro {
         System.out.println("Resposta cadastrada com sucesso!");
     }
 
-    public static void cadastrarResultadoProva(Sistema sistema) {
+    public static void cadastrarResultadoProva(Sistema sistema) throws
+        PreRequisitoNaoAtendidoException,
+        RegistroEstadoInvalidoException,
+        RegistroNaoEncontradoException
+    {
         if (sistema.getSizeConcluintesNaoPresentes() == 0) {
             throw new PreRequisitoNaoAtendidoException(
                 "Não há nenhum aluno concluinte cadastrado que não esteve presente."
