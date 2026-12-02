@@ -11,5 +11,6 @@
 * [ ] Trocar classe `Aluno` para ser uma interface;
 * [ ] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [ ] Implementar DAO;
+* [ ] Implementar forma de o usuário sair dos laços de repetição de tentativas infinitas de informar registro;
 * [ ] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?)
 * [ ] Garantir conformidade com a especificação do professor;

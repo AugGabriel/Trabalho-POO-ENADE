@@ -8,24 +8,21 @@ import exceptions.RegistroPreRequisitoNaoCadastrado;
  */
 class Cadastro {
 
-    public static void cadastrarArea(Sistema sistema) throws RegistroNaoEncontradoException {
+    public static void cadastrarArea(Sistema sistema) {
         String nome = Entrada.lerLinha("Digite o nome da área: ");
-        String codigo = obterCodigoAreaSemDuplicata();
+        String codigo = obterCodigoAreaSemDuplicata(sistema);
 
         sistema.cadastrarArea(new Area(nome, codigo));
         System.out.println("Área cadastrada com sucesso!");
     }
 
-    public static void cadastrarCurso(Sistema sistema) throws 
-        RegistroPreRequisitoNaoCadastrado,
-        RegistroNaoEncontradoException
-    {
+    public static void cadastrarCurso(Sistema sistema) throws RegistroPreRequisitoNaoCadastrado {
         if (sistema.getSizeAreas() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("área");
         }
 
         String nome = Entrada.lerLinha("Digite o nome do curso: ");
-        String codigo = obterCodigoCursoSemDuplicata();
+        String codigo = obterCodigoCursoSemDuplicata(sistema);
 
         System.out.println("Áreas cadastradas:");
         sistema.listarAreas();
@@ -41,8 +38,8 @@ class Cadastro {
         System.out.println("Curso cadastrado com sucesso!");
     }
 
-    private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) throws 
-        RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
+    private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) 
+        throws RegistroPreRequisitoNaoCadastrado
     {
         // Validação de pré-requisitos
         if (sistema.getSizeCursos() == 0) {
@@ -57,7 +54,7 @@ class Cadastro {
 
         // Entrada de dados
         String nome = Entrada.lerLinha("Digite o nome do " + tipo + ": ");
-        String matricula = obterMatriculaAlunoSemDuplicata();
+        String matricula = obterMatriculaAlunoSemDuplicata(sistema);
 
         // Especificidades de ingressantes
         if (ehIngressante) {
@@ -87,22 +84,20 @@ class Cadastro {
         System.out.println("Aluno " + tipo + " cadastrado com sucesso!");
     }
     
-    public static void cadastrarIngressante(Sistema sistema) throws
-        RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
+    public static void cadastrarIngressante(Sistema sistema) 
+        throws RegistroPreRequisitoNaoCadastrado
     {
         Cadastro.cadastrarAluno(sistema, true);
     }
 
-    public static void cadastrarConcluinte(Sistema sistema) throws
-        RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
+    public static void cadastrarConcluinte(Sistema sistema) 
+        throws RegistroPreRequisitoNaoCadastrado
     {
         Cadastro.cadastrarAluno(sistema, false);
     }
 
-    public static void cadastrarResposta(Sistema sistema) throws 
-        PreRequisitoNaoAtendidoException,
-        RegistroEstadoInvalidoException,
-        RegistroNaoEncontradoException
+    public static void cadastrarResposta(Sistema sistema) 
+        throws PreRequisitoNaoAtendidoException, RegistroEstadoInvalidoException
     {
         if (sistema.getSizeAlunosNaoResponderam() == 0) {
             throw new PreRequisitoNaoAtendidoException(
@@ -113,29 +108,13 @@ class Cadastro {
         System.out.println("Alunos cadastrados:");
         sistema.listarAlunosNaoResponderam();
 
-        String matricula = Entrada.lerLinha(
-            "Digite a matrícula do aluno que respondeu ao questionário: "
-        );
-        Aluno aluno = sistema.obterAluno(matricula);
-
-        if (aluno == null) {
-            System.out.println("Não foi possível encontrar o aluno.");
-            return;
-        }
-        if (aluno.getQuestionarioRespondido()) {
-            throw new RegistroEstadoInvalidoException(
-                "O aluno informado já respondeu o questionário."
-            );
-        }
-
+        Aluno aluno = obterAlunoValido(sistema);
         aluno.cadastrarResposta();
         System.out.println("Resposta cadastrada com sucesso!");
     }
 
-    public static void cadastrarResultadoProva(Sistema sistema) throws
-        PreRequisitoNaoAtendidoException,
-        RegistroEstadoInvalidoException,
-        RegistroNaoEncontradoException
+    public static void cadastrarResultadoProva(Sistema sistema)
+        throws PreRequisitoNaoAtendidoException, RegistroEstadoInvalidoException
     {
         if (sistema.getSizeConcluintesNaoPresentes() == 0) {
             throw new PreRequisitoNaoAtendidoException(
@@ -221,5 +200,26 @@ class Cadastro {
         }
 
         return matricula;
+    }
+
+    private static Aluno obterAlunoValido(Sistema sistema) {
+        while (true) {
+            String matricula = Entrada.lerLinha(
+                "Digite a matrícula do aluno que respondeu ao questionário: "
+            );
+
+            try {
+                Aluno aluno = sistema.obterAluno(matricula);
+
+                if (!aluno.getQuestionarioRespondido()) {
+                    return aluno;
+                }
+
+                System.out.println("O aluno informado já respondeu o questionário.");
+            } 
+            catch (RegistroNaoEncontradoException exc) {
+                System.out.println("Aluno não encontrado.");
+            }
+        }
     }
 }

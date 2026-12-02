@@ -3,6 +3,8 @@ import java.io.FileNotFoundException;
 import java.util.Locale;
 import java.util.Scanner;
 
+import exceptions.RegistroPreRequisitoNaoCadastrado;
+
 /**
  * Classe com as rotinas de entrada e saída do projeto.
  * Funciona como um invólucro para um objeto do tipo Scanner e faz a interação com o usuário nos menus.
@@ -102,30 +104,42 @@ public class Entrada {
         int operacao = Entrada.lerInteiro(mensagem);
         System.out.println();
 
-        switch(operacao) {
-            case 1:
-                Cadastro.cadastrarArea(sistema);
-                break;
-            case 2:
-                Cadastro.cadastrarCurso(sistema);
-                break;
-            case 3:
-                Cadastro.cadastrarIngressante(sistema);
-                break;
-            case 4:
-                Cadastro.cadastrarConcluinte(sistema);
-                break;
-            case 5:
-                Cadastro.cadastrarResposta(sistema);
-                break;
-            case 6:
-                Cadastro.cadastrarResultadoProva(sistema);
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida.");
-                break;
+        try {
+            switch(operacao) {
+                case 1:
+                    Cadastro.cadastrarArea(sistema);
+                    break;
+
+                case 2:
+                    Cadastro.cadastrarCurso(sistema);
+                    break;
+
+                case 3:
+                    Cadastro.cadastrarIngressante(sistema);
+                    break;
+
+                case 4:
+                    Cadastro.cadastrarConcluinte(sistema);
+                    break;
+
+                case 5:
+                    Cadastro.cadastrarResposta(sistema);
+                    break;
+
+                case 6:
+                    Cadastro.cadastrarResultadoProva(sistema);
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida.");
+                    break;
+            }
+        }
+        catch (RegistroPreRequisitoNaoCadastrado exc) {
+            System.out.println(exc.getMessage());
         }
 
         System.out.println();
