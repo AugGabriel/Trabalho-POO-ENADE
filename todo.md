@@ -14,3 +14,4 @@
 * [ ] Implementar forma de o usuário sair dos laços de repetição de tentativas infinitas de informar registro;
 * [ ] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?)
 * [ ] Garantir conformidade com a especificação do professor;
+* [ ] Reutilizar auxiliares duplicados de Cadastro e Listagem;
