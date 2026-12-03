@@ -1,9 +1,10 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Curso {
 
     private String codigo, nome;
-    private ArrayList<Aluno> alunos;
+    private List<Aluno> alunos;
 
     public Curso(String codigo, String nome) {
         this.codigo = codigo;
@@ -15,8 +16,8 @@ public class Curso {
 
     public String getNome() { return this.nome; }
 
-    public ArrayList<Aluno> obterAlunos() { 
-        ArrayList<Aluno> copia = new ArrayList<>();
+    public List<Aluno> obterAlunos() { 
+        List<Aluno> copia = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {
             copia.add(aluno);
@@ -71,8 +72,8 @@ public class Curso {
         return 5;
     }
 
-    public ArrayList<Ingressante> ingressantes() {
-        ArrayList<Ingressante> ingressantes = new ArrayList<>();
+    public List<Ingressante> ingressantes() {
+        List<Ingressante> ingressantes = new ArrayList<>();
         
         for (Aluno aluno : this.alunos) {
             if (aluno instanceof Ingressante) {
@@ -83,9 +84,9 @@ public class Curso {
         return ingressantes;
     }
     
-    public ArrayList<Ingressante> ingressantes(int semestre) {
-        ArrayList<Ingressante> ingressantes = this.ingressantes();
-        ArrayList<Ingressante> ingressantesSemestre = new ArrayList<>();
+    public List<Ingressante> ingressantes(int semestre) {
+        List<Ingressante> ingressantes = this.ingressantes();
+        List<Ingressante> ingressantesSemestre = new ArrayList<>();
 
         for (Ingressante ingressante : ingressantes) {
             if (ingressante.getSemestreIngresso() == semestre) {

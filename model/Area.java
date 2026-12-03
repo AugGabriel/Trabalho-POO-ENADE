@@ -1,9 +1,10 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Area {
     
     private String codigo, nome;
-    private ArrayList<Curso> cursos;
+    private List<Curso> cursos;
 
     public Area(String nome, String codigo) {
         this.nome = nome;
@@ -15,8 +16,8 @@ public class Area {
     
     public String getNome() { return this.nome; }
 
-    public ArrayList<Curso> obterCursos() { 
-        ArrayList<Curso> copia = new ArrayList<>();
+    public List<Curso> obterCursos() { 
+        List<Curso> copia = new ArrayList<>();
 
         for (Curso curso : this.cursos) {
             copia.add(curso);

@@ -1,12 +1,13 @@
 import java.util.ArrayList;
+import java.util.List;
 import exceptions.RegistroNaoEncontradoException;
 import exceptions.BuscaSemResultadosException;
 
 public class Sistema {
 
-    private ArrayList<Area> areas;
-    private ArrayList<Curso> cursos;
-    private ArrayList<Aluno> alunos;
+    private List<Area> areas;
+    private List<Curso> cursos;
+    private List<Aluno> alunos;
 
     public Sistema() {
         this.areas = new ArrayList<>();
@@ -203,8 +204,8 @@ public class Sistema {
         );
     }
 
-    private ArrayList<Aluno> obterAlunosNaoResponderam() {
-        ArrayList<Aluno> alunosNaoResponderam = new ArrayList<>();
+    private List<Aluno> obterAlunosNaoResponderam() {
+        List<Aluno> alunosNaoResponderam = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {
             if (!aluno.getQuestionarioRespondido()) {
@@ -215,8 +216,8 @@ public class Sistema {
         return alunosNaoResponderam;
     }
 
-    private ArrayList<Concluinte> obterConcluintesNaoPresentes() {
-        ArrayList<Concluinte> concluintesNaoPresentes = new ArrayList<>();
+    private List<Concluinte> obterConcluintesNaoPresentes() {
+        List<Concluinte> concluintesNaoPresentes = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {
             if (aluno instanceof Concluinte) {

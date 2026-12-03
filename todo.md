@@ -8,8 +8,8 @@
 * [x] Implementar tratamento das exceções lançadas pela classe `Cadastro`;
 * [x] Implementar tratamento das exceções lançadas pela classe `Listagem`;
 * [x] Trocar classe `Aluno` para ser uma interface;
+* [x] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [ ] Implementar lançamento de exceção segundo o que o professor fala no capítulo 7 da especificação;
-* [ ] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [ ] Implementar DAO;
 * [ ] Implementar forma de o usuário sair dos laços de repetição de tentativas infinitas de informar registro;
 * [ ] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?)
