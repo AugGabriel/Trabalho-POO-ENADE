@@ -3,6 +3,7 @@ import java.io.FileNotFoundException;
 import java.util.Locale;
 import java.util.Scanner;
 
+import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 
 /**
@@ -138,7 +139,7 @@ public class Entrada {
                     break;
             }
         }
-        catch (RegistroPreRequisitoNaoCadastrado exc) {
+        catch (RegistroPreRequisitoNaoCadastrado | PreRequisitoNaoAtendidoException exc) {
             System.out.println(exc.getMessage());
         }
 
@@ -155,21 +156,30 @@ public class Entrada {
         int operacao = Entrada.lerInteiro(mensagem);
         System.out.println();
 
-        switch (operacao) {
-            case 1:
-                Listagem.listarResultadosConceito(sistema);
-                break;
-            case 2:
-                Listagem.listarResultadosArea(sistema);
-                break;
-            case 3:
-                Listagem.listarAlunosIrregulares(sistema);
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida.");
-                break;
+        try {
+            switch (operacao) {
+                case 1:
+                    Listagem.listarResultadosConceito(sistema);
+                    break;
+
+                case 2:
+                    Listagem.listarResultadosArea(sistema);
+                    break;
+
+                case 3:
+                    Listagem.listarAlunosIrregulares(sistema);
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida.");
+                    break;
+            }
+        }
+        catch (RegistroPreRequisitoNaoCadastrado exc) {
+            System.out.println(exc.getMessage());
         }
     }
 }

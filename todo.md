@@ -4,11 +4,11 @@
 * [x] Implementar lançamento de exceção nos métodos de obtenção da classe `Sistema`;
 * [x] Implementar lançamento de exceção nos métodos da classe `Cadastro`;
 * [x] Implementar lançamento de exceção nos métodos da classe `Listagem`;
-* [ ] Implementar tratamento das exceções lançadas pelos métodos de obtenção da classe `Sistema`;
-* [ ] Implementar tratamento das exceções lançadas pela classe `Cadastro`;
-* [ ] Implementar tratamento das exceções lançadas pela classe `Listagem`;
-* [ ] Implementar lançamento de exceção segundo o que o professor fala no capítulo 7 da especificação;
+* [x] Implementar tratamento das exceções lançadas pelos métodos de obtenção da classe `Sistema`;
+* [x] Implementar tratamento das exceções lançadas pela classe `Cadastro`;
+* [x] Implementar tratamento das exceções lançadas pela classe `Listagem`;
 * [ ] Trocar classe `Aluno` para ser uma interface;
+* [ ] Implementar lançamento de exceção segundo o que o professor fala no capítulo 7 da especificação;
 * [ ] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [ ] Implementar DAO;
 * [ ] Implementar forma de o usuário sair dos laços de repetição de tentativas infinitas de informar registro;

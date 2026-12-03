@@ -15,9 +15,11 @@ public class Main {
                 case 1:
                     Entrada.menuCadastro(sistema);
                     break;
+
                 case 2:
                     Entrada.menuRelatorios(sistema);
                     break;
+                    
                 default:
                     System.out.println("Opção inválida.");
                     break;
