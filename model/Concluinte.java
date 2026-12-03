@@ -1,17 +1,22 @@
-public class Concluinte extends Aluno {
+public class Concluinte implements Aluno {
     
+    private String nome, matricula;
+    private boolean questionarioRespondido, presente;
     private double notaFormacaoGeral, notaComponenteEspecifico;
-    private boolean presente;
 
     public Concluinte(String nome, String matricula) {
-        super(nome, matricula);
+        this.nome = nome;
+        this.matricula = matricula;
+        this.questionarioRespondido = false;
         this.presente = false;
     }
 
     public boolean getPresente() { return this.presente; }
+    public boolean getQuestionarioRespondido() { return this.questionarioRespondido; }
+    public String getMatricula() { return this.matricula; }
 
     public String toString() {
-        return super.toString() + " - CONCLUINTE";
+        return this.nome + " (" + this.matricula + ")" + " - CONCLUINTE";
     }
 
     public void cadastrarProva(double notaFormacaoGeral, double notaComponenteEspecifico) {
@@ -25,6 +30,10 @@ public class Concluinte extends Aluno {
     }
 
     public boolean regular() {
-        return super.regular() && this.presente;
+        return this.questionarioRespondido && this.presente;
+    }
+
+    public void cadastrarResposta() {
+        this.questionarioRespondido = true;
     }
 }
