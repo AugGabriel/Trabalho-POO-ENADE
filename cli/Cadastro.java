@@ -1,5 +1,4 @@
 import exceptions.PreRequisitoNaoAtendidoException;
-import exceptions.RegistroEstadoInvalidoException;
 import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 
@@ -26,13 +25,7 @@ class Cadastro {
 
         System.out.println("Áreas cadastradas:");
         sistema.listarAreas();
-        String codigoArea = Entrada.lerLinha("Digite o código da área do curso: ");
-        Area area = sistema.obterAreaPorCodigo(codigoArea);
-
-        if (area == null) {
-            System.out.println("Não foi possível encontrar a área.");
-            return;
-        }
+        Area area = obterAreaCadastrada(sistema);
 
         sistema.cadastrarCurso(new Curso(codigo, nome), area);
         System.out.println("Curso cadastrado com sucesso!");
@@ -64,13 +57,7 @@ class Cadastro {
         // Escolha do curso
         System.out.println("Cursos cadastrados:");
         sistema.listarCursos();
-        String codigoCurso = Entrada.lerLinha("Digite o código do curso do aluno: ");
-        Curso curso = sistema.obterCurso(codigoCurso);
-        
-        if (curso == null) {
-            System.out.println("Não foi possível encontrar o curso.");
-            return;
-        }
+        Curso curso = obterCursoCadastrado(sistema);
 
         // Cadastro dos alunos
         if (ehIngressante) {
@@ -97,7 +84,7 @@ class Cadastro {
     }
 
     public static void cadastrarResposta(Sistema sistema) 
-        throws PreRequisitoNaoAtendidoException, RegistroEstadoInvalidoException
+        throws PreRequisitoNaoAtendidoException 
     {
         if (sistema.getSizeAlunosNaoResponderam() == 0) {
             throw new PreRequisitoNaoAtendidoException(
@@ -114,7 +101,7 @@ class Cadastro {
     }
 
     public static void cadastrarResultadoProva(Sistema sistema)
-        throws PreRequisitoNaoAtendidoException, RegistroEstadoInvalidoException
+        throws PreRequisitoNaoAtendidoException
     {
         if (sistema.getSizeConcluintesNaoPresentes() == 0) {
             throw new PreRequisitoNaoAtendidoException(
@@ -125,18 +112,7 @@ class Cadastro {
         System.out.println("Concluintes cadastrados:");
         sistema.listarConcluintesNaoPresentes();
 
-        String matricula = Entrada.lerLinha("Digite a matrícula do aluno que realizou a prova: ");
-        Concluinte concluinte = sistema.obterConcluinte(matricula);
-
-        if (concluinte == null) {
-            System.out.println("Não foi possível encontrar o concluinte.");
-            return;
-        }
-        if (concluinte.getPresente()) {
-            throw new RegistroEstadoInvalidoException(
-                "O concluinte informado já realizou a prova."
-            );
-        }
+        Concluinte concluinte = obterConcluinteValido(sistema);
 
         double notaFormacaoGeral = Entrada.lerDouble(
             "Digite o valor da nota de formação geral: "
@@ -146,6 +122,25 @@ class Cadastro {
         );
         concluinte.cadastrarProva(notaFormacaoGeral, notaComponenteEspecifico);
         System.out.println("Prova cadastrada com sucesso!");
+    }
+
+    // ========================
+    // Auxiliares privados
+    // ========================
+
+    private static Area obterAreaCadastrada(Sistema sistema) {
+        String codigo;
+
+        while (true) {
+            codigo = Entrada.lerLinha("Digite o código da área do curso: ");
+
+            try {
+                return sistema.obterAreaPorCodigo(codigo);
+            }
+            catch (RegistroNaoEncontradoException exc) {
+                System.out.println("Área não encontrada.");
+            }
+        }
     }
 
     private static String obterCodigoAreaSemDuplicata(Sistema sistema) {
@@ -164,6 +159,21 @@ class Cadastro {
         }
 
         return codigo;
+    }
+
+    private static Curso obterCursoCadastrado(Sistema sistema) {
+        String codigo;
+
+        while (true) {
+            codigo = Entrada.lerLinha("Digite o código do curso do aluno: ");
+
+            try {
+                return sistema.obterCurso(codigo);
+            }
+            catch (RegistroNaoEncontradoException exc) {
+                System.out.println("Curso não encontrado.");
+            }
+        }
     }
 
     private static String obterCodigoCursoSemDuplicata(Sistema sistema) {
@@ -219,6 +229,27 @@ class Cadastro {
             } 
             catch (RegistroNaoEncontradoException exc) {
                 System.out.println("Aluno não encontrado.");
+            }
+        }
+    }
+
+    private static Concluinte obterConcluinteValido(Sistema sistema) {
+        while (true) {
+            String matricula = Entrada.lerLinha(
+                "Digite a matrícula do aluno que realizou a prova: "
+            );
+
+            try {
+                Concluinte concluinte = sistema.obterConcluinte(matricula);
+
+                if (!concluinte.getPresente()) {
+                    return concluinte;
+                }
+
+                System.out.println("O concluinte informado já realizou a prova.");
+            } 
+            catch (RegistroNaoEncontradoException exc) {
+                System.out.println("Concluinte não encontrado.");
             }
         }
     }
