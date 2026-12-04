@@ -1,3 +1,5 @@
+package cli;
+
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.Locale;
@@ -5,6 +7,7 @@ import java.util.Scanner;
 
 import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
+import model.Sistema;
 
 /**
  * Classe com as rotinas de entrada e saída do projeto.

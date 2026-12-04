@@ -1,4 +1,6 @@
-interface Aluno {
+package model;
+
+public interface Aluno {
 
     public boolean regular();
     

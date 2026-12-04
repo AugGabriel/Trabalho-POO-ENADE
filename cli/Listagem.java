@@ -1,6 +1,10 @@
+package cli;
+
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 import exceptions.BuscaSemResultadosException;
 import exceptions.RegistroNaoEncontradoException;
+import model.Area;
+import model.Sistema;
 
 /**
  * Executa os itens do menu de listagem.

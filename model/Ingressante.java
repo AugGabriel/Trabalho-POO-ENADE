@@ -1,3 +1,5 @@
+package model;
+
 public class Ingressante implements Aluno {
     
     private int semestreIngresso;

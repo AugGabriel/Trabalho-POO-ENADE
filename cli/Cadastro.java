@@ -1,6 +1,9 @@
+package cli;
+
 import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
+import model.*;
 
 /**
  * Executa os itens do menu de cadastro.

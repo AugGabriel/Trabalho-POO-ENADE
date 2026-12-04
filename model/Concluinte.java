@@ -1,3 +1,5 @@
+package model;
+
 public class Concluinte implements Aluno {
     
     private String nome, matricula;
