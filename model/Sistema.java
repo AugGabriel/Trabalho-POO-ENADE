@@ -187,6 +187,20 @@ public class Sistema {
         );
     }
 
+    public Curso obterCursoPorAluno(Aluno aluno) throws RegistroNaoEncontradoException {
+        for (Curso curso : this.cursos) {
+            for (Aluno a : curso.obterAlunos()) {
+                if (a == aluno) {
+                    return curso;
+                }
+            }
+        }
+
+        throw new RegistroNaoEncontradoException(
+                "curso", "aluno", aluno.toString()
+        );
+    }
+
     public Aluno obterAluno(String matricula) throws RegistroNaoEncontradoException {
         for (Aluno aluno : this.alunos) {
             if (aluno.getMatricula().equals(matricula)) {

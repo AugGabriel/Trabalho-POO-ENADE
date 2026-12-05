@@ -1,12 +1,9 @@
 package cli;
 
-import dao.SistemaDAO;
 import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 import model.*;
-
-import java.io.IOException;
 
 /**
  * Executa os itens do menu de cadastro.
