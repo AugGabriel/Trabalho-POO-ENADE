@@ -6,6 +6,9 @@ import java.util.Locale;
 import java.util.Scanner;
 
 import exceptions.PreRequisitoNaoAtendidoException;
+import exceptions.RegistroDuplicadoException;
+import exceptions.RegistroEstadoInvalidoException;
+import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 import model.Sistema;
 
@@ -29,7 +32,7 @@ public class Entrada {
             // Se houver um arquivo disabled.txt, o Scanner vai ler dele.
             leitor = new Scanner(new FileInputStream("input.txt")).useLocale(Locale.US);
 
-        } catch (FileNotFoundException e) {
+        } catch (FileNotFoundException exc) {
             // Caso contrário, vai ler do teclado.
             // Locale.US para que o Java sempre leia double com "pontos" ao invés de "vírgulas"
             leitor = new Scanner(System.in).useLocale(Locale.US);
@@ -110,39 +113,24 @@ public class Entrada {
 
         try {
             switch(operacao) {
-                case 1:
-                    Cadastro.cadastrarArea(sistema);
-                    break;
-
-                case 2:
-                    Cadastro.cadastrarCurso(sistema);
-                    break;
-
-                case 3:
-                    Cadastro.cadastrarIngressante(sistema);
-                    break;
-
-                case 4:
-                    Cadastro.cadastrarConcluinte(sistema);
-                    break;
-
-                case 5:
-                    Cadastro.cadastrarResposta(sistema);
-                    break;
-
-                case 6:
-                    Cadastro.cadastrarResultadoProva(sistema);
-                    break;
-
-                case 0:
-                    break;
-
-                default:
-                    System.out.println("Opção inválida.");
-                    break;
+                case 1 -> Cadastro.cadastrarArea(sistema);
+                case 2 -> Cadastro.cadastrarCurso(sistema);
+                case 3 -> Cadastro.cadastrarIngressante(sistema);
+                case 4 -> Cadastro.cadastrarConcluinte(sistema);
+                case 5 -> Cadastro.cadastrarResposta(sistema);
+                case 6 -> Cadastro.cadastrarResultadoProva(sistema);
+                case 0 -> { }
+                default -> System.out.println("Opção inválida.");
             }
         }
-        catch (RegistroPreRequisitoNaoCadastrado | PreRequisitoNaoAtendidoException exc) {
+        catch (
+            RegistroPreRequisitoNaoCadastrado
+            | PreRequisitoNaoAtendidoException
+            | RegistroDuplicadoException
+            | RegistroNaoEncontradoException
+            | RegistroEstadoInvalidoException
+            exc
+        ) {
             System.out.println(exc.getMessage());
         }
 
@@ -161,27 +149,18 @@ public class Entrada {
 
         try {
             switch (operacao) {
-                case 1:
-                    Listagem.listarResultadosConceito(sistema);
-                    break;
-
-                case 2:
-                    Listagem.listarResultadosArea(sistema);
-                    break;
-
-                case 3:
-                    Listagem.listarAlunosIrregulares(sistema);
-                    break;
-
-                case 0:
-                    break;
-
-                default:
-                    System.out.println("Opção inválida.");
-                    break;
+                case 1 -> Listagem.listarResultadosConceito(sistema);
+                case 2 -> Listagem.listarResultadosArea(sistema);
+                case 3 -> Listagem.listarAlunosIrregulares(sistema);
+                case 0 -> { }
+                default -> System.out.println("Opção inválida.");
             }
         }
-        catch (RegistroPreRequisitoNaoCadastrado exc) {
+        catch (
+            RegistroPreRequisitoNaoCadastrado
+            | RegistroNaoEncontradoException
+            exc
+        ) {
             System.out.println(exc.getMessage());
         }
     }
