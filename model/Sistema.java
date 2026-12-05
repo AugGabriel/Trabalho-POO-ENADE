@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import exceptions.RegistroNaoEncontradoException;
 import exceptions.BuscaSemResultadosException;
@@ -133,6 +134,10 @@ public class Sistema {
     // =======================
     // Métodos de obtenção
     // =======================
+
+    public List<Area> obterAreas() {
+        return Collections.unmodifiableList(this.areas);
+    }
 
     public Area obterAreaPorCurso(Curso curso) throws RegistroNaoEncontradoException {
         for (Area area : this.areas) {

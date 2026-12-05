@@ -11,6 +11,14 @@ public class Concluinte extends Aluno {
 
     public boolean getPresente() { return this.presente; }
 
+    public double getNotaFormacaoGeral() {
+        return notaFormacaoGeral;
+    }
+
+    public double getNotaComponenteEspecifico() {
+        return notaComponenteEspecifico;
+    }
+
     public String getTipo() {
         return "CONCLUINTE";
     }

@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Curso {
@@ -18,14 +19,8 @@ public class Curso {
 
     public String getNome() { return this.nome; }
 
-    public List<Aluno> obterAlunos() { 
-        List<Aluno> copia = new ArrayList<>();
-
-        for (Aluno aluno : this.alunos) {
-            copia.add(aluno);
-        }
-
-        return copia;
+    public List<Aluno> obterAlunos() {
+        return Collections.unmodifiableList(this.alunos);
      }
 
     /**
