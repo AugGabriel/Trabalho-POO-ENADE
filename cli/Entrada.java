@@ -52,7 +52,6 @@ public class Entrada {
      * @return Uma String contendo a linha que foi lida
      */
     public static String lerLinha(String mensagem) {
-        // Imprime uma mensagem ao usuário, lê uma e retorna esta linha
         System.out.print(mensagem);
         return leitor.nextLine();
     }
@@ -63,7 +62,6 @@ public class Entrada {
      * @return O número digitado pelo usuário convertido para int
      */
     public static int lerInteiro(String mensagem) throws NumberFormatException {
-        // Imprime uma mensagem ao usuário, lê uma linha contendo um inteiro e retorna este inteiro
         String linha = Entrada.lerLinha(mensagem);
         return Integer.parseInt(linha);
     }
@@ -74,7 +72,6 @@ public class Entrada {
      * @return O número digitado pelo usuário convertido para double
      */
     public static double lerDouble(String mensagem) throws NumberFormatException {
-        // Imprime uma mensagem ao usuário, lê uma linha contendo um double e retorna este double
         String linha = Entrada.lerLinha(mensagem);
         return Double.parseDouble(linha);
     }
@@ -83,8 +80,7 @@ public class Entrada {
      * Imprime o menu principal, lê a opção escolhida pelo usuário e retorna a opção selecionada.
      * @return Inteiro contendo a opção escolhida pelo usuário
      */
-    public static int menu() {
-        // Imprime o menu principal, lê a opção escolhida pelo usuário e retorna a opção selecionada.
+    public static int menu() throws NumberFormatException {
         String mensagem = "\n" +
             "Escolha uma opção:\n" +
             "1) Cadastro\n" +
@@ -97,7 +93,7 @@ public class Entrada {
         return operacao;
     }
 
-    public static void menuCadastro(Sistema sistema) {
+    public static void menuCadastro(Sistema sistema) throws NumberFormatException {
         String mensagem = "" +
             "Escolha uma opção:\n" +
             "1) Cadastrar Área\n" +
@@ -133,11 +129,14 @@ public class Entrada {
         ) {
             System.out.println(exc.getMessage());
         }
+        catch (NumberFormatException exc) {
+            System.out.println("Entrada inválida.");
+        }
 
         System.out.println();
     }
 
-    public static void menuRelatorios(Sistema sistema) {
+    public static void menuRelatorios(Sistema sistema) throws NumberFormatException {
         String mensagem = "" +
             "1) Listar Resultados por Conceito\n" +
             "2) Listar Resultados por Área\n" +
@@ -162,6 +161,9 @@ public class Entrada {
             exc
         ) {
             System.out.println(exc.getMessage());
+        }
+        catch (NumberFormatException exc) {
+            System.out.println("Entrada inválida.");
         }
     }
 }

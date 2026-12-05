@@ -15,17 +15,9 @@ public class Main {
             }
 
             switch(operacao) {
-                case 1:
-                    Entrada.menuCadastro(sistema);
-                    break;
-
-                case 2:
-                    Entrada.menuRelatorios(sistema);
-                    break;
-                    
-                default:
-                    System.out.println("Opção inválida.");
-                    break;
+                case 1 -> Entrada.menuCadastro(sistema);
+                case 2 -> Entrada.menuRelatorios(sistema);
+                default -> System.out.println("Opção inválida.");
             }
         }
 

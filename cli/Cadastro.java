@@ -67,7 +67,8 @@ class Cadastro {
     private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) throws
         RegistroPreRequisitoNaoCadastrado,
         RegistroNaoEncontradoException,
-        RegistroDuplicadoException
+        RegistroDuplicadoException,
+        NumberFormatException
     {
         // Validação de pré-requisitos
         if (sistema.getSizeCursos() == 0) {
@@ -119,7 +120,8 @@ class Cadastro {
     public static void cadastrarIngressante(Sistema sistema) throws
         RegistroPreRequisitoNaoCadastrado,
         RegistroNaoEncontradoException,
-        RegistroDuplicadoException
+        RegistroDuplicadoException,
+        NumberFormatException
     {
         Cadastro.cadastrarAluno(sistema, true);
     }
@@ -127,7 +129,8 @@ class Cadastro {
     public static void cadastrarConcluinte(Sistema sistema) throws
         RegistroPreRequisitoNaoCadastrado,
         RegistroNaoEncontradoException,
-        RegistroDuplicadoException
+        RegistroDuplicadoException,
+        NumberFormatException
     {
         Cadastro.cadastrarAluno(sistema, false);
     }

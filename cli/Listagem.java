@@ -11,8 +11,10 @@ import model.Sistema;
  */
 class Listagem {
 
-    public static void listarResultadosConceito(Sistema sistema)
-        throws RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
+    public static void listarResultadosConceito(Sistema sistema) throws
+        RegistroPreRequisitoNaoCadastrado,
+        RegistroNaoEncontradoException,
+        NumberFormatException
     {
         if (sistema.getSizeCursos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("curso");
