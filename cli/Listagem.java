@@ -11,8 +11,10 @@ import model.Sistema;
  */
 class Listagem {
 
-    public static void listarResultadosConceito(Sistema sistema)
-        throws RegistroPreRequisitoNaoCadastrado
+    public static void listarResultadosConceito(Sistema sistema) throws
+        RegistroPreRequisitoNaoCadastrado,
+        RegistroNaoEncontradoException,
+        NumberFormatException
     {
         if (sistema.getSizeCursos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("curso");
@@ -37,15 +39,10 @@ class Listagem {
         catch (BuscaSemResultadosException exc) {
             System.out.println("Nenhum curso com conceito" + conceito + " encontrado.");
         }
-        catch (RegistroNaoEncontradoException exc) {
-            System.out.println(
-                "Não foi possível listar os registros: um curso sem área foi encontrado."
-            );
-        }
     }
 
     public static void listarResultadosArea(Sistema sistema) 
-        throws RegistroPreRequisitoNaoCadastrado
+        throws RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
     {
         if (sistema.getSizeCursos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("curso");
@@ -53,7 +50,9 @@ class Listagem {
 
         System.out.println("Áreas cadastradas:");
         sistema.listarAreas();
-        Area area = obterAreaCadastrada(sistema);
+
+        String codigo = Entrada.lerLinha("Digite o nome da área: ");
+        Area area = sistema.obterAreaPorCodigo(codigo);
 
         System.out.println("Conceitos dos cursos da área " + area.toStringListagem() + ":");
         try {
@@ -73,24 +72,5 @@ class Listagem {
 
         System.out.println("Alunos irregulares com o ENADE:");
         sistema.listarAlunosIrregulares();
-    }
-
-    // =======================
-    // Auxiliares privados
-    // =======================
-
-    private static Area obterAreaCadastrada(Sistema sistema) {
-        String codigo;
-
-        while (true) {
-            codigo = Entrada.lerLinha("Digite o nome da área: ");
-
-            try {
-                return sistema.obterAreaPorCodigo(codigo);
-            }
-            catch (RegistroNaoEncontradoException exc) {
-                System.out.println("Área não encontrada.");
-            }
-        }
     }
 }

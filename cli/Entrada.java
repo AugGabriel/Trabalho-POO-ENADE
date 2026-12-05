@@ -6,6 +6,9 @@ import java.util.Locale;
 import java.util.Scanner;
 
 import exceptions.PreRequisitoNaoAtendidoException;
+import exceptions.RegistroDuplicadoException;
+import exceptions.RegistroEstadoInvalidoException;
+import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 import model.Sistema;
 
@@ -29,7 +32,7 @@ public class Entrada {
             // Se houver um arquivo disabled.txt, o Scanner vai ler dele.
             leitor = new Scanner(new FileInputStream("input.txt")).useLocale(Locale.US);
 
-        } catch (FileNotFoundException e) {
+        } catch (FileNotFoundException exc) {
             // Caso contrário, vai ler do teclado.
             // Locale.US para que o Java sempre leia double com "pontos" ao invés de "vírgulas"
             leitor = new Scanner(System.in).useLocale(Locale.US);
@@ -49,7 +52,6 @@ public class Entrada {
      * @return Uma String contendo a linha que foi lida
      */
     public static String lerLinha(String mensagem) {
-        // Imprime uma mensagem ao usuário, lê uma e retorna esta linha
         System.out.print(mensagem);
         return leitor.nextLine();
     }
@@ -60,7 +62,6 @@ public class Entrada {
      * @return O número digitado pelo usuário convertido para int
      */
     public static int lerInteiro(String mensagem) throws NumberFormatException {
-        // Imprime uma mensagem ao usuário, lê uma linha contendo um inteiro e retorna este inteiro
         String linha = Entrada.lerLinha(mensagem);
         return Integer.parseInt(linha);
     }
@@ -71,7 +72,6 @@ public class Entrada {
      * @return O número digitado pelo usuário convertido para double
      */
     public static double lerDouble(String mensagem) throws NumberFormatException {
-        // Imprime uma mensagem ao usuário, lê uma linha contendo um double e retorna este double
         String linha = Entrada.lerLinha(mensagem);
         return Double.parseDouble(linha);
     }
@@ -80,8 +80,7 @@ public class Entrada {
      * Imprime o menu principal, lê a opção escolhida pelo usuário e retorna a opção selecionada.
      * @return Inteiro contendo a opção escolhida pelo usuário
      */
-    public static int menu() {
-        // Imprime o menu principal, lê a opção escolhida pelo usuário e retorna a opção selecionada.
+    public static int menu() throws NumberFormatException {
         String mensagem = "\n" +
             "Escolha uma opção:\n" +
             "1) Cadastro\n" +
@@ -94,7 +93,7 @@ public class Entrada {
         return operacao;
     }
 
-    public static void menuCadastro(Sistema sistema) {
+    public static void menuCadastro(Sistema sistema) throws NumberFormatException {
         String mensagem = "" +
             "Escolha uma opção:\n" +
             "1) Cadastrar Área\n" +
@@ -110,46 +109,34 @@ public class Entrada {
 
         try {
             switch(operacao) {
-                case 1:
-                    Cadastro.cadastrarArea(sistema);
-                    break;
-
-                case 2:
-                    Cadastro.cadastrarCurso(sistema);
-                    break;
-
-                case 3:
-                    Cadastro.cadastrarIngressante(sistema);
-                    break;
-
-                case 4:
-                    Cadastro.cadastrarConcluinte(sistema);
-                    break;
-
-                case 5:
-                    Cadastro.cadastrarResposta(sistema);
-                    break;
-
-                case 6:
-                    Cadastro.cadastrarResultadoProva(sistema);
-                    break;
-
-                case 0:
-                    break;
-
-                default:
-                    System.out.println("Opção inválida.");
-                    break;
+                case 1 -> Cadastro.cadastrarArea(sistema);
+                case 2 -> Cadastro.cadastrarCurso(sistema);
+                case 3 -> Cadastro.cadastrarIngressante(sistema);
+                case 4 -> Cadastro.cadastrarConcluinte(sistema);
+                case 5 -> Cadastro.cadastrarResposta(sistema);
+                case 6 -> Cadastro.cadastrarResultadoProva(sistema);
+                case 0 -> { }
+                default -> System.out.println("Opção inválida.");
             }
         }
-        catch (RegistroPreRequisitoNaoCadastrado | PreRequisitoNaoAtendidoException exc) {
+        catch (
+            RegistroPreRequisitoNaoCadastrado
+            | PreRequisitoNaoAtendidoException
+            | RegistroDuplicadoException
+            | RegistroNaoEncontradoException
+            | RegistroEstadoInvalidoException
+            exc
+        ) {
             System.out.println(exc.getMessage());
+        }
+        catch (NumberFormatException exc) {
+            System.out.println("Entrada inválida.");
         }
 
         System.out.println();
     }
 
-    public static void menuRelatorios(Sistema sistema) {
+    public static void menuRelatorios(Sistema sistema) throws NumberFormatException {
         String mensagem = "" +
             "1) Listar Resultados por Conceito\n" +
             "2) Listar Resultados por Área\n" +
@@ -161,28 +148,22 @@ public class Entrada {
 
         try {
             switch (operacao) {
-                case 1:
-                    Listagem.listarResultadosConceito(sistema);
-                    break;
-
-                case 2:
-                    Listagem.listarResultadosArea(sistema);
-                    break;
-
-                case 3:
-                    Listagem.listarAlunosIrregulares(sistema);
-                    break;
-
-                case 0:
-                    break;
-
-                default:
-                    System.out.println("Opção inválida.");
-                    break;
+                case 1 -> Listagem.listarResultadosConceito(sistema);
+                case 2 -> Listagem.listarResultadosArea(sistema);
+                case 3 -> Listagem.listarAlunosIrregulares(sistema);
+                case 0 -> { }
+                default -> System.out.println("Opção inválida.");
             }
         }
-        catch (RegistroPreRequisitoNaoCadastrado exc) {
+        catch (
+            RegistroPreRequisitoNaoCadastrado
+            | RegistroNaoEncontradoException
+            exc
+        ) {
             System.out.println(exc.getMessage());
+        }
+        catch (NumberFormatException exc) {
+            System.out.println("Entrada inválida.");
         }
     }
 }
