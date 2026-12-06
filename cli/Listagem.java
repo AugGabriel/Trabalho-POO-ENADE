@@ -59,8 +59,8 @@ class Listagem {
         }
     }
 
-    public static void listarAlunosIrregulares(Sistema sistema) 
-        throws RegistroPreRequisitoNaoCadastrado
+    public static void listarAlunosIrregulares(Sistema sistema)
+        throws RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
     {
         if (sistema.getSizeAlunos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("aluno");

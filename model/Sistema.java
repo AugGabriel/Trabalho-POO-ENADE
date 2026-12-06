@@ -68,23 +68,22 @@ public class Sistema {
         }
     }
 
-    public void listarAlunosIrregulares() {
-        for (Curso curso : this.cursos) {
-            List<Aluno> irregulares = new ArrayList<>();
+    public void listarAlunosIrregulares() throws RegistroNaoEncontradoException {
+        List<Aluno> irregulares = new ArrayList<>();
 
-            for (Aluno aluno : curso.obterAlunos()) {
-                if (!aluno.regular()) {
-                    irregulares.add(aluno);
-                }
+        for (Aluno aluno : this.alunos) {
+            if (!aluno.regular()) {
+                irregulares.add(aluno);
             }
+        }
 
-            irregulares.sort(null);
+        Collections.sort(irregulares);
 
-            for (Aluno aluno : irregulares) {
-                System.out.println(
-                    aluno.toString() + " - Curso: " + curso.toStringListagem()
-                );
-            }
+        for (Aluno aluno : irregulares) {
+            Curso curso = this.obterCursoPorAluno(aluno);
+            System.out.println(
+                aluno.toString() + " - Curso: " + curso.toStringListagem()
+            );
         }
     }
 
