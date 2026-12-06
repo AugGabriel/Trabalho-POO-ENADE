@@ -3,8 +3,8 @@ OBRIGATÓRIO
 * [x] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [x] Implementar lançamento de exceção segundo o que o professor fala no capítulo 7 da especificação;
 * [ ] Implementar DAO;
-* [ ] Implementar ordenação na listagem de curso por conceito (cuidar com ordem natural);
-* [ ] Implementar ordenação na listagem de curso por área (cuidar com ordem natural);
+* [x] Implementar ordenação na listagem de curso por conceito (cuidar com ordem natural);
+* [x] Implementar ordenação na listagem de curso por área (cuidar com ordem natural);
   * Mostrar a média com duas casas decimais;
   * Garantir que a média está sendo calculada segundo a regra da página 5.
 * [ ] Formatar mensagens de saída segundo o que mostra na especificação;
