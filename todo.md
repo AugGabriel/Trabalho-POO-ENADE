@@ -9,8 +9,8 @@ OBRIGATÓRIO
   * Garantir que a média está sendo calculada segundo a regra da página 5.
 * [x] Implementar ordenação na listagem de alunos irregulares;
 * [x] Formatar mensagens de saída segundo o que mostra na especificação;
-* [ ] Garantir que o arquivo `entrada.txt` do professor rode no sistema;
-* [ ] Garantir conformidade com a especificação do professor;
+* [x] Garantir que o arquivo `entrada.txt` do professor rode no sistema;
+* [x] Garantir conformidade com a especificação do professor;
 
 OPCIONAL
 * [x] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?);
