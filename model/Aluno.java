@@ -19,10 +19,6 @@ public abstract class Aluno implements Comparable<Aluno> {
         this.questionarioRespondido = questionarioRespondido;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
     public String getNome() { return nome; }
     public String getMatricula() { return this.matricula; }
     public boolean getQuestionarioRespondido() { return this.questionarioRespondido; }
