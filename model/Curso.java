@@ -26,6 +26,7 @@ public class Curso implements Comparable<Curso> {
     /**
      * Implementação de toString() conforme PDF de especificação da Atividade 2.
      */
+    @Override
     public String toString() {
         return this.nome + " - " + this.codigo;
     }

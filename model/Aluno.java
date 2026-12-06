@@ -19,10 +19,12 @@ public abstract class Aluno implements Comparable<Aluno> {
 
     public abstract String getTipo();
 
+    @Override
     public String toString() {
         return this.getNome() + " (" + this.getMatricula() + ")" + " - " + this.getTipo();
     };
 
+    @Override
     public int compareTo(Aluno aluno) {
         if (this.nome.compareTo(aluno.nome) != 0) {
             return this.nome.compareTo(aluno.nome);
