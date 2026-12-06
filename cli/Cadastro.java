@@ -31,8 +31,8 @@ class Cadastro {
         catch (RegistroNaoEncontradoException exc) {}
 
         Area novaArea = new Area(nome, codigo);
-        sistema.cadastrarArea(novaArea);
         AreaDAO.salvar(novaArea);
+        sistema.cadastrarArea(novaArea);
 
         System.out.println("Área cadastrada com sucesso!");
     }
@@ -68,8 +68,8 @@ class Cadastro {
 
         // Cadastro efetivo do curso
         Curso novoCurso = new Curso(codigo, nome);
-        sistema.cadastrarCurso(novoCurso, area);
         CursoDAO.salvar(novoCurso, area);
+        sistema.cadastrarCurso(novoCurso, area);
 
         System.out.println("Curso cadastrado com sucesso!");
     }
@@ -123,8 +123,8 @@ class Cadastro {
             aluno = new Concluinte(nome, matricula);
         }
 
-        sistema.cadastrarAluno(aluno, curso);
         AlunoDAO.salvar(aluno, curso);
+        sistema.cadastrarAluno(aluno, curso);
 
         System.out.println("Aluno " + tipo + " cadastrado com sucesso!");
     }
