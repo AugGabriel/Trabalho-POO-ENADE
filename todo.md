@@ -2,7 +2,7 @@ OBRIGATÓRIO
 * [x] Trocar classe `Aluno` para ser uma classe abstrata;
 * [x] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [x] Implementar lançamento de exceção segundo o que o professor fala no capítulo 7 da especificação;
-* [ ] Implementar DAO;
+* [x] Implementar DAO;
 * [x] Implementar ordenação na listagem de curso por conceito (cuidar com ordem natural);
 * [x] Implementar ordenação na listagem de curso por área (cuidar com ordem natural);
   * Mostrar a média com duas casas decimais;
