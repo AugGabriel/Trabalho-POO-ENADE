@@ -61,7 +61,7 @@ class Cadastro {
         // Entrada da área
         System.out.println("Áreas cadastradas:");
         sistema.listarAreas();
-        
+
         Area area = sistema.obterAreaPorCodigo(
             Entrada.lerLinha("Digite o código da área do curso: ")
         );
@@ -122,13 +122,13 @@ class Cadastro {
         else {
             aluno = new Concluinte(nome, matricula);
         }
-        
+
         sistema.cadastrarAluno(aluno, curso);
         AlunoDAO.salvar(aluno, curso);
 
         System.out.println("Aluno " + tipo + " cadastrado com sucesso!");
     }
-    
+
     public static void cadastrarIngressante(Sistema sistema) throws
             RegistroPreRequisitoNaoCadastrado,
             RegistroNaoEncontradoException,
@@ -138,18 +138,19 @@ class Cadastro {
     }
 
     public static void cadastrarConcluinte(Sistema sistema) throws
-            RegistroPreRequisitoNaoCadastrado,
-            RegistroNaoEncontradoException,
-            RegistroDuplicadoException,
-            NumberFormatException, IOException {
+        RegistroPreRequisitoNaoCadastrado,
+        RegistroNaoEncontradoException,
+        RegistroDuplicadoException,
+        NumberFormatException,
+        IOException
+    {
         Cadastro.cadastrarAluno(sistema, false);
     }
 
     public static void cadastrarResposta(Sistema sistema) throws
-        PreRequisitoNaoAtendidoException,
-        RegistroNaoEncontradoException,
-        RegistroEstadoInvalidoException
-    {
+            PreRequisitoNaoAtendidoException,
+            RegistroNaoEncontradoException,
+            RegistroEstadoInvalidoException, IOException {
         if (sistema.getSizeAlunosNaoResponderam() == 0) {
             throw new PreRequisitoNaoAtendidoException(
                 "Não há nenhum aluno cadastrado que não respondeu o questionário."
@@ -171,6 +172,8 @@ class Cadastro {
         }
 
         aluno.cadastrarResposta();
+        AlunoDAO.atualizar(aluno, sistema.obterCursoPorAluno(aluno));
+
         System.out.println("Resposta cadastrada com sucesso!");
     }
 
@@ -179,7 +182,8 @@ class Cadastro {
         RegistroEstadoInvalidoException,
         RegistroNaoEncontradoException,
         EntradaInvalidaException,
-        NumberFormatException
+        NumberFormatException,
+        IOException
     {
         // Verificação dos pré-requisitos
         if (sistema.getSizeConcluintesNaoPresentes() == 0) {
@@ -220,8 +224,11 @@ class Cadastro {
             throw new EntradaInvalidaException(mensagemErro);
         }
 
-        // Cadastro efetivo e saída de resultado
+        // Cadastro efetivo
         concluinte.cadastrarProva(notaFormacaoGeral, notaComponenteEspecifico);
+        AlunoDAO.atualizar(concluinte, sistema.obterCursoPorAluno(concluinte));
+
+        // Saída de resultado
         System.out.println("Prova cadastrada com sucesso!");
     }
 }

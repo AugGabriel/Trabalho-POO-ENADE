@@ -3,40 +3,49 @@ package dao;
 import exceptions.RegistroNaoEncontradoException;
 import model.*;
 
-import javax.management.InvalidAttributeValueException;
 import java.io.IOException;
 
 public class AlunoDAO {
     protected static final String PREFIXO = "ALUNO";
 
-    public static void salvar(Aluno aluno, Curso curso) throws IOException, RegistroNaoEncontradoException {
-        String linha =
+    private static String getObjString(Aluno aluno, Curso curso) {
+        String objString =
             PREFIXO + ";" +
-            aluno.getTipo() + ";" +
             aluno.getMatricula() + ";" +
+            aluno.getTipo() + ";" +
             curso.getCodigo() + ";" +
             aluno.getNome() + ";" +
             aluno.getQuestionarioRespondido() + ";";
 
         if (aluno instanceof Ingressante) {
-            linha += (Integer.toString( ((Ingressante) aluno).getSemestreIngresso() ));
+            objString += (Integer.toString( ((Ingressante) aluno).getSemestreIngresso() ));
         }
 
         else if (aluno instanceof Concluinte) {
-            linha +=
+            objString +=
                 ((Concluinte) aluno).getPresente() + ";" +
                 ((Concluinte) aluno).getNotaFormacaoGeral() + ";" +
                 ((Concluinte) aluno).getNotaComponenteEspecifico();
         }
 
-        // TODO: else { throw exception }
+        else {
+            throw new IllegalArgumentException("Tipo de aluno inválido: " + aluno.getClass().getSimpleName());
+        }
 
-        ArquivoHelper.escreverLinha(linha);
+        return objString;
     }
 
-    public static void carregar(String[] campos, Sistema sistema) throws RegistroNaoEncontradoException, InvalidAttributeValueException {
-        String tipo = campos[1],
-               matricula = campos[2],
+    public static void salvar(Aluno aluno, Curso curso) throws IOException {
+        ArquivoHelper.escreverLinha(getObjString(aluno, curso));
+    }
+
+    public static void atualizar(Aluno aluno, Curso curso) throws IOException {
+        ArquivoHelper.atualizarLinha(PREFIXO, aluno.getMatricula(), getObjString(aluno, curso));
+    }
+
+    public static void carregar(String[] campos, Sistema sistema) throws RegistroNaoEncontradoException {
+        String matricula = campos[1],
+               tipo = campos[2],
                codigoCurso = campos[3],
                nome = campos[4];
         boolean questionarioRespondido = Boolean.parseBoolean(campos[5]);
@@ -53,10 +62,10 @@ public class AlunoDAO {
                 double notaFormacaoGeral = Double.parseDouble(campos[7]),
                        notaComponenteEspecifico = Double.parseDouble(campos[8]);
                 alunoCarregado = new Concluinte(nome, matricula, questionarioRespondido, presente, notaFormacaoGeral, notaComponenteEspecifico);
+                break;
 
             default:
-                // TODO: validar se essa exceção é a melhor opção a lançar
-                throw new InvalidAttributeValueException();
+                throw new IllegalArgumentException("Tipo de aluno inválido no arquivo: " + tipo);
         }
 
         sistema.cadastrarAluno(alunoCarregado, sistema.obterCurso(codigoCurso));

@@ -16,6 +16,33 @@ public class ArquivoHelper {
         }
     }
 
+    public static void atualizarLinha(String prefixo, String id, String linhaAlterada) throws IOException {
+        String idLinha = prefixo + ";" + id + ";";
+
+        File arqOriginal = new File(NOME_ARQUIVO);
+        File arqTemp = new File(NOME_ARQUIVO + ".tmp");
+
+        try (
+            BufferedReader originalReader = new BufferedReader(new FileReader(arqOriginal));
+            BufferedWriter tempWriter = new BufferedWriter(new FileWriter(arqTemp))
+        ) {
+            String linha;
+            while ((linha = originalReader.readLine()) != null) {
+                if (linha.startsWith(idLinha)) {
+                    tempWriter.write(linhaAlterada);
+                } else {
+                    tempWriter.write(linha);
+                }
+                tempWriter.newLine();
+            }
+        }
+
+        // Apaga o arquivo original, e renomeia o temporário para tomar seu lugar
+        if (arqOriginal.delete()) {
+            arqTemp.renameTo(arqOriginal);
+        }
+    }
+
     private static void lerArquivo(Sistema sistema) throws IOException, RegistroNaoEncontradoException, InvalidAttributeValueException {
         try (BufferedReader arq = new BufferedReader (new FileReader(NOME_ARQUIVO))) {
             String linha;
