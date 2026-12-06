@@ -126,6 +126,7 @@ public class Entrada {
             | RegistroDuplicadoException
             | RegistroNaoEncontradoException
             | RegistroEstadoInvalidoException
+            | EntradaInvalidaException
             exc
         ) {
             System.out.println(exc.getMessage());
