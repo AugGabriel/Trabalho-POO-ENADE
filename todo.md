@@ -3,13 +3,16 @@ OBRIGATÓRIO
 * [x] Generalizar tipos das listas através do sistema, e escolher a melhor implementação;
 * [x] Implementar lançamento de exceção segundo o que o professor fala no capítulo 7 da especificação;
 * [ ] Implementar DAO;
-* [ ] Implementar ordenação na listagem de curso por conceito (cuidar com ordem natural);
-* [ ] Implementar ordenação na listagem de curso por área (cuidar com ordem natural);
+* [x] Implementar ordenação na listagem de curso por conceito (cuidar com ordem natural);
+* [x] Implementar ordenação na listagem de curso por área (cuidar com ordem natural);
   * Mostrar a média com duas casas decimais;
   * Garantir que a média está sendo calculada segundo a regra da página 5.
-* [ ] Formatar mensagens de saída segundo o que mostra na especificação;
+* [x] Implementar ordenação na listagem de alunos irregulares;
+* [x] Formatar mensagens de saída segundo o que mostra na especificação;
 * [ ] Garantir que o arquivo `entrada.txt` do professor rode no sistema;
 * [ ] Garantir conformidade com a especificação do professor;
 
 OPCIONAL
-* [ ] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?)
+* [x] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?);
+  * Todas as entradas estão em cli, algumas saídas não.
+* [x] Adicionar o decorator @Override nos toString;

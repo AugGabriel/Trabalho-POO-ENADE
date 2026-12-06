@@ -70,10 +70,20 @@ public class Sistema {
 
     public void listarAlunosIrregulares() {
         for (Curso curso : this.cursos) {
+            List<Aluno> irregulares = new ArrayList<>();
+
             for (Aluno aluno : curso.obterAlunos()) {
                 if (!aluno.regular()) {
-                    System.out.println(aluno.toString() + " - Curso: " + curso.toStringListagem());
+                    irregulares.add(aluno);
                 }
+            }
+
+            irregulares.sort(null);
+
+            for (Aluno aluno : irregulares) {
+                System.out.println(
+                    aluno.toString() + " - Curso: " + curso.toStringListagem()
+                );
             }
         }
     }
@@ -106,11 +116,16 @@ public class Sistema {
     {
         boolean houveCorrespondencia = false;
 
-        for (Curso curso : this.cursos) {
+        List<Curso> cursosListagem = Collections.unmodifiableList(cursos);
+        cursosListagem.sort(null);
+
+        for (Curso curso : cursosListagem) {
             if (curso.calcularConceito() == conceito) {
                 houveCorrespondencia = true;
                 Area area = this.obterAreaPorCurso(curso);
-                System.out.println(curso.toStringListagem() + " - Área: " + area.toStringListagem());
+                System.out.println(
+                    curso.toStringListagem() + " - Área: " + area.toStringListagem()
+                );
             }
         }
 
@@ -126,8 +141,15 @@ public class Sistema {
             throw new BuscaSemResultadosException("curso", "área", area.toString());
         }
 
-        for (Curso curso : area.obterCursos()) {
-            System.out.println(curso.toStringListagem() + ": " + curso.calcularConceito());
+        List<Curso> cursosListagem = Collections.unmodifiableList(area.obterCursos());
+        cursosListagem.sort(new MediaComparator());
+
+        for (Curso curso : cursosListagem) {
+            System.out.println(
+                curso.toStringListagem()
+                + " - Média: " + String.format("%.2f", curso.calcularMedia())
+                + " - Conceito: " + curso.calcularConceito()
+            );
         }
     }
 

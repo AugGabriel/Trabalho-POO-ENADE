@@ -2,6 +2,7 @@ package cli;
 
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 import exceptions.BuscaSemResultadosException;
+import exceptions.EntradaInvalidaException;
 import exceptions.RegistroNaoEncontradoException;
 import model.Area;
 import model.Sistema;
@@ -14,22 +15,17 @@ class Listagem {
     public static void listarResultadosConceito(Sistema sistema) throws
         RegistroPreRequisitoNaoCadastrado,
         RegistroNaoEncontradoException,
-        NumberFormatException
+        NumberFormatException,
+        EntradaInvalidaException 
     {
         if (sistema.getSizeCursos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("curso");
         }
 
-        int conceito;
-        
-        while (true) {
-            conceito = Entrada.lerInteiro("Digite o conceito desejado (1 a 5): ");
+        int conceito = Entrada.lerInteiro("Digite o conceito desejado (1 a 5): ");
 
-            if (conceito >= 1 && conceito <= 5) {
-                break;
-            }
-
-            System.out.println("O conceito deve ser um número inteiro de 1 a 5");
+        if (conceito < 1 || conceito > 5) {
+            throw new EntradaInvalidaException("O conceito deve ser um número inteiro de 1 a 5");
         }
 
         System.out.println("Cursos com conceito " + conceito + ":");

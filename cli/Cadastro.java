@@ -1,13 +1,12 @@
 package cli;
 
+import exceptions.EntradaInvalidaException;
 import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroNaoEncontradoException;
 import exceptions.RegistroPreRequisitoNaoCadastrado;
 import exceptions.RegistroDuplicadoException;
 import exceptions.RegistroEstadoInvalidoException;
 import model.*;
-
-import java.util.Locale;
 
 /**
  * Executa os itens do menu de cadastro.
@@ -110,7 +109,7 @@ class Cadastro {
 
         // Cadastro dos alunos
         if (ehIngressante) {
-            aluno = new Ingressante(nome, matricula, questionarioRespondido, semestreIngresso);
+            aluno = new Ingressante(nome, matricula, semestreIngresso);
         }
         else {
             aluno = new Concluinte(nome, matricula);
@@ -170,7 +169,9 @@ class Cadastro {
     public static void cadastrarResultadoProva(Sistema sistema) throws
         PreRequisitoNaoAtendidoException,
         RegistroEstadoInvalidoException,
-        RegistroNaoEncontradoException
+        RegistroNaoEncontradoException,
+        EntradaInvalidaException,
+        NumberFormatException
     {
         // Verificação dos pré-requisitos
         if (sistema.getSizeConcluintesNaoPresentes() == 0) {
@@ -195,12 +196,21 @@ class Cadastro {
         }
 
         // Entrada das informações básicas
+        String mensagemErro = "A nota deve estar entre 0 e 10.";
+
         double notaFormacaoGeral = Entrada.lerDouble(
             "Digite o valor da nota de formação geral: "
         );
+        if (notaFormacaoGeral > 10 || notaFormacaoGeral < 0) {
+            throw new EntradaInvalidaException(mensagemErro);
+        }
+
         double notaComponenteEspecifico = Entrada.lerDouble(
             "Digite o valor da nota de conhecimentos específicos: "
         );
+        if (notaComponenteEspecifico > 10 || notaComponenteEspecifico < 0) {
+            throw new EntradaInvalidaException(mensagemErro);
+        }
 
         // Cadastro efetivo e saída de resultado
         concluinte.cadastrarProva(notaFormacaoGeral, notaComponenteEspecifico);

@@ -3,8 +3,9 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.lang.Comparable;
 
-public class Curso {
+public class Curso implements Comparable<Curso> {
 
     private String codigo, nome;
     private List<Aluno> alunos;
@@ -16,7 +17,6 @@ public class Curso {
     }
 
     public String getCodigo() { return this.codigo; }
-
     public String getNome() { return this.nome; }
 
     public List<Aluno> obterAlunos() {
@@ -26,6 +26,7 @@ public class Curso {
     /**
      * Implementação de toString() conforme PDF de especificação da Atividade 2.
      */
+    @Override
     public String toString() {
         return this.nome + " - " + this.codigo;
     }
@@ -36,6 +37,15 @@ public class Curso {
      */
     public String toStringListagem() {
         return this.nome + " (" + this.codigo + ")";
+    }
+
+    @Override
+    public int compareTo(Curso curso) {
+        if (this.nome.compareTo(curso.nome) != 0) {
+            return this.nome.compareTo(curso.nome);
+        }
+
+        return this.codigo.compareTo(curso.codigo);
     }
 
     public void adicionarAluno(Aluno aluno) {
