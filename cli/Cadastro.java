@@ -79,7 +79,7 @@ class Cadastro {
         int semestreIngresso = -1;
         Aluno aluno;
 
-        String tipo = ehIngressante ? "ehIngressante" : "concluinte";
+        String tipo = ehIngressante ? "ingressante" : "concluinte";
 
         // Entrada de dados
         String nome = Entrada.lerLinha("Digite o nome do " + tipo + ": ");
