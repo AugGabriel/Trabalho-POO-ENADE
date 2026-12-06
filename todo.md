@@ -12,4 +12,5 @@ OBRIGATÓRIO
 * [ ] Garantir conformidade com a especificação do professor;
 
 OPCIONAL
-* [ ] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?)
+* [ ] Garantir que todas as entradas e saídas acontecem em classes dentro de `cli/` (ou será que não é necessário?);
+* [ ] Adicionar o decorator @Override nos toString;
