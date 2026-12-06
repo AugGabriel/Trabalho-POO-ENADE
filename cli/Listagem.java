@@ -33,12 +33,12 @@ class Listagem {
             sistema.listarResultados(conceito);
         }
         catch (BuscaSemResultadosException exc) {
-            System.out.println("Nenhum curso com conceito" + conceito + " encontrado.");
+            System.out.println("Nenhum curso com conceito " + conceito + " foi encontrado.");
         }
     }
 
     public static void listarResultadosArea(Sistema sistema) 
-        throws RegistroPreRequisitoNaoCadastrado, RegistroNaoEncontradoException
+        throws RegistroPreRequisitoNaoCadastrado
     {
         if (sistema.getSizeCursos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("curso");
@@ -48,14 +48,23 @@ class Listagem {
         sistema.listarAreas();
 
         String nome = Entrada.lerLinha("Digite o nome da área: ");
-        Area area = sistema.obterAreaPorNome(nome);
+        String msgErroSemResultados = "Nenhum curso na área " + nome + " foi encontrado.";
+
+        Area area;
+        try {
+            area = sistema.obterAreaPorNome(nome);
+        }
+        catch (RegistroNaoEncontradoException exc) {
+            System.out.println(msgErroSemResultados);
+            return;
+        }
 
         System.out.println("Conceitos dos cursos da área " + area.toStringListagem() + ":");
         try {
             sistema.listarResultados(area);
         }
         catch (BuscaSemResultadosException exc) {
-            System.out.println("Nenhum curso cadastrado na área " + area.toStringListagem());
+            System.out.println(msgErroSemResultados);
         }
     }
 
