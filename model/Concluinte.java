@@ -1,12 +1,20 @@
 package model;
 
 public class Concluinte extends Aluno {
+    public static final String TIPO_STRING = "CONCLUINTE";
     private boolean presente;
     private double notaFormacaoGeral, notaComponenteEspecifico;
 
     public Concluinte(String nome, String matricula) {
         super(nome, matricula);
         this.presente = false;
+    }
+
+    public Concluinte(String nome, String matricula, boolean questionarioRespondido, boolean presente, Double notaFormacaoGeral, Double notaComponenteEspecifico) {
+        super(nome, matricula, questionarioRespondido);
+        this.presente = presente;
+        this.notaFormacaoGeral = notaFormacaoGeral;
+        this.notaComponenteEspecifico = notaComponenteEspecifico;
     }
 
     public boolean getPresente() { return this.presente; }
@@ -20,7 +28,7 @@ public class Concluinte extends Aluno {
     }
 
     public String getTipo() {
-        return "CONCLUINTE";
+        return TIPO_STRING;
     }
 
     public void cadastrarProva(double notaFormacaoGeral, double notaComponenteEspecifico) {

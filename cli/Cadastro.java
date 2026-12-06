@@ -7,6 +7,8 @@ import exceptions.RegistroDuplicadoException;
 import exceptions.RegistroEstadoInvalidoException;
 import model.*;
 
+import java.util.Locale;
+
 /**
  * Executa os itens do menu de cadastro.
  */
@@ -79,7 +81,8 @@ class Cadastro {
         int semestreIngresso = -1;
         Aluno aluno;
 
-        String tipo = ehIngressante ? "ehIngressante" : "concluinte";
+        String tipo = ehIngressante ?  Ingressante.TIPO_STRING : Concluinte.TIPO_STRING;
+        tipo = tipo.toLowerCase();
 
         // Entrada de dados
         String nome = Entrada.lerLinha("Digite o nome do " + tipo + ": ");
@@ -107,7 +110,7 @@ class Cadastro {
 
         // Cadastro dos alunos
         if (ehIngressante) {
-            aluno = new Ingressante(nome, matricula, semestreIngresso);
+            aluno = new Ingressante(nome, matricula, questionarioRespondido, semestreIngresso);
         }
         else {
             aluno = new Concluinte(nome, matricula);

@@ -1,7 +1,6 @@
 package model;
 
 public abstract class Aluno {
-
     private String nome, matricula;
     private boolean questionarioRespondido;
 
@@ -9,6 +8,12 @@ public abstract class Aluno {
         this.nome = nome;
         this.matricula = matricula;
         this.questionarioRespondido = false;
+    }
+
+    protected Aluno(String nome, String matricula, boolean questionarioRespondido) {
+        this.nome = nome;
+        this.matricula = matricula;
+        this.questionarioRespondido = questionarioRespondido;
     }
 
     public String getNome() {
