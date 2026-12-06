@@ -47,7 +47,7 @@ public class ArquivoHelper {
         try (BufferedReader arq = new BufferedReader (new FileReader(NOME_ARQUIVO))) {
             String linha;
             while ((linha = arq.readLine()) != null) {
-                String[] campos = linha.split(";");
+                String[] campos = linha.split(";", -1);
                 String prefixoLinha = campos[0];
                 switch (prefixoLinha) {
                     case AreaDAO.PREFIXO:
