@@ -70,10 +70,20 @@ public class Sistema {
 
     public void listarAlunosIrregulares() {
         for (Curso curso : this.cursos) {
+            List<Aluno> irregulares = new ArrayList<>();
+
             for (Aluno aluno : curso.obterAlunos()) {
                 if (!aluno.regular()) {
-                    System.out.println(aluno.toString() + " - Curso: " + curso.toStringListagem());
+                    irregulares.add(aluno);
                 }
+            }
+
+            irregulares.sort(null);
+
+            for (Aluno aluno : irregulares) {
+                System.out.println(
+                    aluno.toString() + " - Curso: " + curso.toStringListagem()
+                );
             }
         }
     }

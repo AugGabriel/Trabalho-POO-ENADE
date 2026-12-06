@@ -7,7 +7,8 @@ OBRIGATÓRIO
 * [x] Implementar ordenação na listagem de curso por área (cuidar com ordem natural);
   * Mostrar a média com duas casas decimais;
   * Garantir que a média está sendo calculada segundo a regra da página 5.
-* [ ] Formatar mensagens de saída segundo o que mostra na especificação;
+* [x] Implementar ordenação na listagem de alunos irregulares;
+* [x] Formatar mensagens de saída segundo o que mostra na especificação;
 * [ ] Garantir que o arquivo `entrada.txt` do professor rode no sistema;
 * [ ] Garantir conformidade com a especificação do professor;
 

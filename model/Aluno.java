@@ -1,6 +1,8 @@
 package model;
 
-public abstract class Aluno {
+import java.lang.Comparable;
+
+public abstract class Aluno implements Comparable<Aluno> {
 
     private String nome, matricula;
     private boolean questionarioRespondido;
@@ -11,12 +13,8 @@ public abstract class Aluno {
         this.questionarioRespondido = false;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
+    public String getNome() { return nome; }
     public String getMatricula() { return this.matricula; }
-
     public boolean getQuestionarioRespondido() { return this.questionarioRespondido; }
 
     public abstract String getTipo();
@@ -24,6 +22,14 @@ public abstract class Aluno {
     public String toString() {
         return this.getNome() + " (" + this.getMatricula() + ")" + " - " + this.getTipo();
     };
+
+    public int compareTo(Aluno aluno) {
+        if (this.nome.compareTo(aluno.nome) != 0) {
+            return this.nome.compareTo(aluno.nome);
+        }
+
+        return this.matricula.compareTo(aluno.matricula);
+    }
 
     public boolean regular() {
         return this.questionarioRespondido;
