@@ -1,0 +1,6 @@
+dados.txt
+dados.txt.tmp
+out/
+*.class
+.idea/
+*.iml
