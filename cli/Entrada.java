@@ -25,14 +25,14 @@ public class Entrada {
     private static Scanner leitor;
 
     /**
-     * Se houver um arquivo disabled.txt na pasta em que o projeto está sendo executado,
+     * Se houver um arquivo entrada.txt na pasta em que o projeto está sendo executado,
      * define que o Scanner vai ler deste arquivo e não do teclado.
      * Se o arquivo não existir, define que o Scanner vai ler da entrada padrão (teclado)
      */
     public static void abrirEntrada() {
         try {
-            // Se houver um arquivo disabled.txt, o Scanner vai ler dele.
-            leitor = new Scanner(new FileInputStream("input.txt")).useLocale(Locale.US);
+            // Se houver um arquivo entrada.txt, o Scanner vai ler dele.
+            leitor = new Scanner(new FileInputStream("entrada.txt")).useLocale(Locale.US);
 
         } catch (FileNotFoundException exc) {
             // Caso contrário, vai ler do teclado.
