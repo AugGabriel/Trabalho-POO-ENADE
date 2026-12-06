@@ -1,7 +1,5 @@
 package model;
 
-import java.lang.Comparable;
-
 public abstract class Aluno implements Comparable<Aluno> {
 
     private String nome, matricula;
