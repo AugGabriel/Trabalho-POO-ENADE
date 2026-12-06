@@ -1,5 +1,8 @@
 package cli;
 
+import dao.AlunoDAO;
+import dao.AreaDAO;
+import dao.CursoDAO;
 import exceptions.EntradaInvalidaException;
 import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroNaoEncontradoException;
@@ -8,14 +11,15 @@ import exceptions.RegistroDuplicadoException;
 import exceptions.RegistroEstadoInvalidoException;
 import model.*;
 
+import java.io.IOException;
+
 /**
  * Executa os itens do menu de cadastro.
  */
 class Cadastro {
 
     public static void cadastrarArea(Sistema sistema)
-        throws RegistroDuplicadoException
-    {
+            throws RegistroDuplicadoException, IOException {
         String nome = Entrada.lerLinha("Digite o nome da área: ");
         String codigo = Entrada.lerLinha("Digite o código da área: ");
 
@@ -26,15 +30,17 @@ class Cadastro {
         }
         catch (RegistroNaoEncontradoException exc) {}
 
-        sistema.cadastrarArea(new Area(nome, codigo));
+        Area novaArea = new Area(nome, codigo);
+        sistema.cadastrarArea(novaArea);
+        AreaDAO.salvar(novaArea);
+
         System.out.println("Área cadastrada com sucesso!");
     }
 
     public static void cadastrarCurso(Sistema sistema) throws
-        RegistroPreRequisitoNaoCadastrado,
-        RegistroDuplicadoException,
-        RegistroNaoEncontradoException
-    {
+            RegistroPreRequisitoNaoCadastrado,
+            RegistroDuplicadoException,
+            RegistroNaoEncontradoException, IOException {
         // Validação de pré-requisitos
         if (sistema.getSizeAreas() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("área");
@@ -61,16 +67,18 @@ class Cadastro {
         );
 
         // Cadastro efetivo do curso
-        sistema.cadastrarCurso(new Curso(codigo, nome), area);
+        Curso novoCurso = new Curso(codigo, nome);
+        sistema.cadastrarCurso(novoCurso, area);
+        CursoDAO.salvar(novoCurso, area);
+
         System.out.println("Curso cadastrado com sucesso!");
     }
 
     private static void cadastrarAluno(Sistema sistema, boolean ehIngressante) throws
-        RegistroPreRequisitoNaoCadastrado,
-        RegistroNaoEncontradoException,
-        RegistroDuplicadoException,
-        NumberFormatException
-    {
+            RegistroPreRequisitoNaoCadastrado,
+            RegistroNaoEncontradoException,
+            RegistroDuplicadoException,
+            NumberFormatException, IOException {
         // Validação de pré-requisitos
         if (sistema.getSizeCursos() == 0) {
             throw new RegistroPreRequisitoNaoCadastrado("curso");
@@ -116,24 +124,24 @@ class Cadastro {
         }
         
         sistema.cadastrarAluno(aluno, curso);
+        AlunoDAO.salvar(aluno, curso);
+
         System.out.println("Aluno " + tipo + " cadastrado com sucesso!");
     }
     
     public static void cadastrarIngressante(Sistema sistema) throws
-        RegistroPreRequisitoNaoCadastrado,
-        RegistroNaoEncontradoException,
-        RegistroDuplicadoException,
-        NumberFormatException
-    {
+            RegistroPreRequisitoNaoCadastrado,
+            RegistroNaoEncontradoException,
+            RegistroDuplicadoException,
+            NumberFormatException, IOException {
         Cadastro.cadastrarAluno(sistema, true);
     }
 
     public static void cadastrarConcluinte(Sistema sistema) throws
-        RegistroPreRequisitoNaoCadastrado,
-        RegistroNaoEncontradoException,
-        RegistroDuplicadoException,
-        NumberFormatException
-    {
+            RegistroPreRequisitoNaoCadastrado,
+            RegistroNaoEncontradoException,
+            RegistroDuplicadoException,
+            NumberFormatException, IOException {
         Cadastro.cadastrarAluno(sistema, false);
     }
 

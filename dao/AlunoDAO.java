@@ -9,12 +9,12 @@ import java.io.IOException;
 public class AlunoDAO {
     protected static final String PREFIXO = "ALUNO";
 
-    public static void salvar(Aluno aluno, Sistema sistema) throws IOException, RegistroNaoEncontradoException {
+    public static void salvar(Aluno aluno, Curso curso) throws IOException, RegistroNaoEncontradoException {
         String linha =
             PREFIXO + ";" +
             aluno.getTipo() + ";" +
             aluno.getMatricula() + ";" +
-            sistema.obterCursoPorAluno(aluno).getCodigo() + ";" +
+            curso.getCodigo() + ";" +
             aluno.getNome() + ";" +
             aluno.getQuestionarioRespondido() + ";";
 

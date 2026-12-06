@@ -2,6 +2,7 @@ package cli;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -133,6 +134,9 @@ public class Entrada {
         }
         catch (NumberFormatException exc) {
             System.out.println("Entrada inválida.");
+        }
+        catch (IOException exc) {
+            System.out.println("Erro ao acessar o arquivo de dados.\n" + exc.getMessage());
         }
 
         System.out.println();

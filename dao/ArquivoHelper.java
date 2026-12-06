@@ -1,7 +1,6 @@
 package dao;
 
 import exceptions.RegistroNaoEncontradoException;
-import model.Curso;
 import model.Sistema;
 
 import javax.management.InvalidAttributeValueException;
@@ -17,7 +16,7 @@ public class ArquivoHelper {
         }
     }
 
-    private static void lerLinhas(Sistema sistema) throws IOException, RegistroNaoEncontradoException, InvalidAttributeValueException {
+    private static void lerArquivo(Sistema sistema) throws IOException, RegistroNaoEncontradoException, InvalidAttributeValueException {
         try (BufferedReader arq = new BufferedReader (new FileReader(NOME_ARQUIVO))) {
             String linha;
             while ((linha = arq.readLine()) != null) {

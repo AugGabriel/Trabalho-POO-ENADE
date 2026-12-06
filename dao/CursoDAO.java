@@ -1,6 +1,7 @@
 package dao;
 
 import exceptions.RegistroNaoEncontradoException;
+import model.Area;
 import model.Curso;
 import model.Sistema;
 
@@ -9,12 +10,12 @@ import java.io.IOException;
 public class CursoDAO {
     protected static final String PREFIXO = "CURSO";
 
-    public static void salvar(Curso curso, Sistema sistema) throws IOException, RegistroNaoEncontradoException {
+    public static void salvar(Curso curso, Area area) throws IOException {
         String linha =
             PREFIXO + ";" +
             curso.getCodigo() + ";" +
             curso.getNome() + ";" +
-            sistema.obterAreaPorCurso(curso).getCodigo();
+            area.getCodigo();
 
         ArquivoHelper.escreverLinha(linha);
     }
