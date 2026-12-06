@@ -10,7 +10,7 @@ public class ArquivoHelper {
     protected static final String NOME_ARQUIVO = "dados.txt";
 
     protected static void escreverLinha(String linha) throws IOException {
-        try (BufferedWriter arq = new BufferedWriter(new FileWriter(NOME_ARQUIVO))) {
+        try (BufferedWriter arq = new BufferedWriter(new FileWriter(NOME_ARQUIVO, true))) {
             arq.write(linha);
             arq.newLine();
         }
@@ -43,12 +43,13 @@ public class ArquivoHelper {
         }
     }
 
-    private static void lerArquivo(Sistema sistema) throws IOException, RegistroNaoEncontradoException, InvalidAttributeValueException {
+    public static void lerArquivo(Sistema sistema) throws IOException, RegistroNaoEncontradoException {
         try (BufferedReader arq = new BufferedReader (new FileReader(NOME_ARQUIVO))) {
             String linha;
             while ((linha = arq.readLine()) != null) {
                 String[] campos = linha.split(";");
-                switch (campos[0]) {
+                String prefixoLinha = campos[0];
+                switch (prefixoLinha) {
                     case AreaDAO.PREFIXO:
                         AreaDAO.carregar(campos, sistema);
                         break;
@@ -62,10 +63,11 @@ public class ArquivoHelper {
                         break;
 
                     default:
-                        // TODO: throw exception
-                        break;
+                        throw new IllegalArgumentException("Prefixo inválido no arquivo: " + prefixoLinha);
                 }
             }
+        } catch (FileNotFoundException e) {
+            // Primeira execução. Arquivo não existe.
         }
     }
 }

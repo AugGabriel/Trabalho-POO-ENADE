@@ -1,5 +1,10 @@
 import cli.Entrada;
+import dao.ArquivoHelper;
+import exceptions.RegistroNaoEncontradoException;
 import model.Sistema;
+
+import javax.management.InvalidAttributeValueException;
+import java.io.IOException;
 
 public class Main {
 
@@ -7,6 +12,14 @@ public class Main {
         Entrada.abrirEntrada();
 
         Sistema sistema = new Sistema();
+        try {
+            ArquivoHelper.lerArquivo(sistema);
+        } catch (IOException | RegistroNaoEncontradoException | IllegalArgumentException exc) {
+            System.out.println("Erro ao carregar dados do arquivo: " + exc.getMessage());
+            Entrada.fecharEntrada();
+            return;
+        }
+
         int operacao;
 
         do {
