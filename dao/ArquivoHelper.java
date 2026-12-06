@@ -38,8 +38,8 @@ public class ArquivoHelper {
         }
 
         // Apaga o arquivo original, e renomeia o temporário para tomar seu lugar
-        if (arqOriginal.delete()) {
-            arqTemp.renameTo(arqOriginal);
+        if (!arqOriginal.delete() || !arqTemp.renameTo(arqOriginal)) {
+            throw new IOException("Não foi possível atualizar o arquivo de dados.");
         }
     }
 
