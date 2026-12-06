@@ -47,8 +47,8 @@ class Listagem {
         System.out.println("Áreas cadastradas:");
         sistema.listarAreas();
 
-        String codigo = Entrada.lerLinha("Digite o nome da área: ");
-        Area area = sistema.obterAreaPorCodigo(codigo);
+        String nome = Entrada.lerLinha("Digite o nome da área: ");
+        Area area = sistema.obterAreaPorNome(nome);
 
         System.out.println("Conceitos dos cursos da área " + area.toStringListagem() + ":");
         try {
