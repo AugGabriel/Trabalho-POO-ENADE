@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.Locale;
 import java.util.Scanner;
 
+import exceptions.EntradaInvalidaException;
 import exceptions.PreRequisitoNaoAtendidoException;
 import exceptions.RegistroDuplicadoException;
 import exceptions.RegistroEstadoInvalidoException;
@@ -158,6 +159,7 @@ public class Entrada {
         catch (
             RegistroPreRequisitoNaoCadastrado
             | RegistroNaoEncontradoException
+            | EntradaInvalidaException
             exc
         ) {
             System.out.println(exc.getMessage());
