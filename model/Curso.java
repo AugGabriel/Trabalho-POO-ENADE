@@ -59,10 +59,12 @@ public class Curso implements Comparable<Curso> {
         for (Aluno aluno : this.alunos) {
             if (aluno instanceof Concluinte) {
                 Concluinte concluinte = (Concluinte) aluno;
+
+                // Concluinte que não realizou a prova conta com nota 0 na média
                 if (concluinte.getPresente()) {
                     soma += concluinte.calcularNota();
-                    quantidade++;
                 }
+                quantidade++;
             }
         }
 
