@@ -116,8 +116,8 @@ public class Sistema {
     {
         boolean houveCorrespondencia = false;
 
-        List<Curso> cursosListagem = Collections.unmodifiableList(cursos);
-        cursosListagem.sort(null);
+        List<Curso> cursosListagem = new ArrayList<>(this.cursos);
+        Collections.sort(cursosListagem);
 
         for (Curso curso : cursosListagem) {
             if (curso.calcularConceito() == conceito) {
@@ -141,8 +141,8 @@ public class Sistema {
             throw new BuscaSemResultadosException("curso", "área", area.toString());
         }
 
-        List<Curso> cursosListagem = Collections.unmodifiableList(area.obterCursos());
-        cursosListagem.sort(new MediaComparator());
+        List<Curso> cursosListagem = new ArrayList<>(area.obterCursos());
+        Collections.sort(cursosListagem, new MediaComparator());
 
         for (Curso curso : cursosListagem) {
             System.out.println(
